@@ -855,6 +855,43 @@ body.viewing .heroRec{display:none}
 #payer::before,#inWho::before{flex-basis:100%;font:800 .8rem Nunito,sans-serif;color:var(--muted)}
 #payer::before{content:"Quem pagou?"}
 #inWho::before{content:"Quem recebeu?"}
+
+/* v38: Início vazio, recompensa, nomes, textos */
+.freshMore{display:none}
+body.fresh .freshMore{display:grid;gap:8px;margin-top:10px}
+body.fresh .freshMore .ghostBtn{width:100%}
+body.fresh .heroAdd{width:100%;font-size:1.1rem;padding:14px 18px}
+body.fresh .heroRow{display:block}
+body.fresh #sumGrid,body.fresh #heroRec,body.fresh .summary .simBtn,body.fresh #tipOfDay,body.fresh #recapCard,body.fresh #pwNudge,
+body.fresh [data-sec="spend"],body.fresh [data-sec="bills"],body.fresh [data-sec="inc"],body.fresh #modeSwitch,body.fresh #viewBar,
+body.fresh #fab,body.fresh .summary .mini-edit,body.fresh .summary .monArrow,body.fresh #streakChip,body.fresh #bizLine{display:none!important}
+.rewardOv{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(40,20,60,.55);overflow:hidden}
+.rewardOv[hidden]{display:none}
+.rewardBox{position:relative;z-index:2;width:min(360px,100%);text-align:center;padding:26px 22px 18px;border-radius:28px;background:var(--surface);border:3px solid var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.25);animation:rwIn .45s cubic-bezier(.2,1.4,.4,1)}
+.rewardBox h2{margin:6px 0 8px}
+.rewardBox p{margin:0 0 16px;color:var(--muted)}
+.rewardBox .cta{width:100%}
+.rwBig{font-size:4rem;line-height:1;animation:rwBob 1.6s ease-in-out infinite}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:rwFall 2s linear forwards}
+@keyframes rwIn{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes rwBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes rwFall{to{top:105%;transform:rotate(540deg)}}
+@media (prefers-reduced-motion: reduce){.rewardBox,.rwBig{animation:none}}
+.wErr{margin:6px 0 0;color:var(--over);font-weight:800}
+.wName.bad{border-color:var(--over)!important;background:#ffecec}
+.nameNudge{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:16px;border:2px dashed var(--accent);background:var(--surface);color:var(--accent);font:800 .95rem Nunito,sans-serif;text-align:left;cursor:pointer}
+.nameNudge[hidden]{display:none}
+.planEmpty{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:var(--chip);border:2px dashed var(--line)}
+.planEmpty span{color:var(--muted)}
+body[data-mode="simple"] #v-inicio .panel > .row .mini-edit[data-edit]{font-size:0;padding:6px 11px;min-width:0}
+body[data-mode="simple"] #v-inicio .panel > .row .mini-edit[data-edit]::before{content:"✎";font-size:.95rem}
+
+.pwNudge{margin-top:12px;padding:14px 16px;border-radius:18px;border:2px solid var(--accent);background:var(--surface)}
+.pwNudge[hidden]{display:none}
+.pwNudge p{margin:6px 0 10px;color:var(--muted)}
+.pnB{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pnB .cta{flex:1;min-width:140px}
 </style>
 </head>
 <body>
@@ -865,6 +902,7 @@ body.viewing .heroRec{display:none}
     <button type="button" class="pwBar" id="pwBar" hidden></button>
     <h1 class="sr" id="homeH">Início</h1>
     <div class="homeTop"><p class="dateLine" id="dateLine"></p><button type="button" class="mini-edit" id="homeCustom">⚙ Personalizar</button></div>
+    <button type="button" class="nameNudge" id="nameNudge" hidden>✏️ Dá um nome a cada axolotl ›</button>
     <div class="viewBar" id="viewBar" role="group" aria-label="Ver as contas de" hidden></div>
     <div class="viewNote" id="viewNote" hidden></div>
     <div class="stack">
@@ -876,11 +914,13 @@ body.viewing .heroRec{display:none}
         <p class="note" id="perDay"></p>
         <p class="heroRec" id="heroRec"></p>
         <div class="heroRow"><span class="streak" id="streakChip" hidden></span><button type="button" class="cta heroAdd" id="heroAdd">＋ Registar</button></div>
+        <div class="freshMore" id="freshMore"><button type="button" class="ghostBtn" id="freshOut">🧾 Prefiro começar por um gasto</button><button type="button" class="linkBtn" id="freshSkip">Ver o Início completo</button></div>
         <div class="sumGrid" id="sumGrid"></div>
         <p class="bizLine" id="bizLine" hidden></p>
         <button type="button" class="simBtn" data-go="simular">🧮 Recebi dinheiro: onde guardo?</button>
         <button type="button" class="tipBtn" id="tipOfDay" data-go="aprender"></button>
         <div class="recap" id="recapCard" hidden></div>
+        <div class="pwNudge" id="pwNudge" hidden></div>
       </section>
       <section class="panel" data-sec="inc" aria-label="Rendimentos">
         <div class="row"><h2>Rendimentos</h2><button type="button" class="mini-edit" id="editSrc" data-edit="inc">✎ Editar</button></div>
@@ -900,7 +940,7 @@ body.viewing .heroRec{display:none}
       <section class="panel" data-sec="bills" aria-label="Despesas fixas">
         <div class="row"><h2>Despesas fixas</h2><button type="button" class="mini-edit" data-edit="bills">✎ Editar</button></div>
         <p class="note">Renda, luz, água, internet, seguros… Marca com ✓ o que já está pago este mês.</p>
-        <div class="split"><div><small>Liquidado</small><b id="billPaid"></b></div><div><small>Falta liquidar</small><b id="billLeft" class="accent"></b></div></div>
+        <div class="split"><div><small>Já pago</small><b id="billPaid"></b></div><div><small>Falta pagar</small><b id="billLeft" class="accent"></b></div></div>
         <div class="bar" aria-hidden="true"><span id="billBar"></span></div>
         <button type="button" class="mini-edit" id="paidToggle" hidden></button>
         <ul class="flist" id="billList"></ul>
@@ -938,7 +978,7 @@ body.viewing .heroRec{display:none}
   </section>
   <section class="view" id="v-poupancas" hidden>
     <div class="homeTop"><p class="dateLine">Poupanças</p><button type="button" class="mini-edit" data-edit="sav">✎ Editar</button></div>
-    <p class="intro">Cada poupança tem o seu aquário. Os axolotls nascem bebés e tristinhos, crescem, ficam felizes e o aquário vai-se completando à medida que poupam.</p>
+    <p class="intro">Cada poupança tem o seu aquário. Os axolotls nascem bebés, crescem e o aquário vai-se completando à medida que poupam.</p>
   <div class="grid">
     <div class="stageWrap">
       <div id="savAqSlot">
@@ -1279,6 +1319,7 @@ body.viewing .heroRec{display:none}
     </div>
     <span class="flabel" id="wNamesLabel">Como te chamas?</span>
     <div id="wNames"></div>
+    <p class="wErr" id="wNameErr" role="alert" hidden></p>
     <div class="wMore" id="wMore"><button type="button" class="mini-edit" id="wAdd">+ Mais uma pessoa</button><button type="button" class="mini-edit" id="wRem">− Menos uma</button></div>
     <span class="flabel" style="margin-top:12px">Recebes…</span>
     <div class="seg" id="wPay" role="tablist"><button type="button" role="tab" data-p="mes" aria-selected="true">Ao mês</button><button type="button" role="tab" data-p="semana">À semana</button><button type="button" role="tab" data-p="dia">Ao dia</button></div>
@@ -1296,6 +1337,16 @@ body.viewing .heroRec{display:none}
     <button type="button" class="cta" id="wSave">Guardar alterações</button>
     <button type="button" class="ghostBtn wJoin" id="wCancel">Cancelar</button>
   </div>
+</div>
+<div class="rewardOv" id="rewardOv" hidden>
+  <div class="rewardBox" role="dialog" aria-modal="true" aria-labelledby="rwTitle">
+    <div class="rwBig" aria-hidden="true">🎀</div>
+    <h2 id="rwTitle">Primeiro registo! 🎉</h2>
+    <p id="rwText"></p>
+    <button type="button" class="cta" id="rwOk">Que giro! Continuar</button>
+    <button type="button" class="linkBtn" id="rwAcc">Ver os acessórios</button>
+  </div>
+  <div class="confetti" aria-hidden="true"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -1328,14 +1379,15 @@ const STAGES=[
   {min:0,nome:'Bebé',g:0},{min:0.1,nome:'Pequenino',g:0.3},{min:0.3,nome:'Juvenil',g:0.6},
   {min:0.6,nome:'Adulto',g:0.85},{min:1,nome:'Sonho cumprido',g:1}
 ];
-const EXS=['sad','calm','smile','open','open'];
+const EXS=['smile','smile','smile','open','open'];
+let MOODSAD=false;
 const POSES={sad:{arm:8,gill:16,amp:2,speed:0.6},calm:{arm:20,gill:6,amp:3,speed:0.8},smile:{arm:28,gill:0,amp:4,speed:1},open:{arm:34,gill:-4,amp:5,speed:1.2},joy:{arm:140,gill:-10,amp:6,speed:1.6}};
 
 
 // Acessórios: desenhados na origem, colocados na cabeça com "pos". "at" = € poupados em conjunto para desbloquear.
 const ACC=[
   {id:'nenhum',nome:'Nenhum',at:0,pv:'-30 -30 60 60',pos:'',draw:()=>`<circle r="16" fill="none" stroke="#b8a7cf" stroke-width="4" stroke-dasharray="6 6"/>`},
-  {id:'laco',nome:'Laço',at:0,pv:'-38 -26 76 44',pos:'translate(54,-60) rotate(18)',
+  {id:'laco',nome:'Laço',at:0,first:true,pv:'-38 -26 76 44',pos:'translate(54,-60) rotate(18)',
     draw:c=>`<path class="ol" d="M0,0 C-16,-20 -34,-8 -30,6 C-26,18 -10,12 0,0 Z" fill="${c}"/><path class="ol" d="M0,0 C16,-20 34,-8 30,6 C26,18 10,12 0,0 Z" fill="${c}"/><circle class="ol" r="7" fill="${c}"/>`},
   {id:'flor',nome:'Flor',at:0,pv:'-28 -28 56 56',pos:'translate(-56,-58)',
     draw:c=>[0,72,144,216,288].map(a=>`<circle class="ol" cx="${(Math.cos(a*Math.PI/180)*11).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*11).toFixed(1)}" r="10" fill="${c}"/>`).join('')+`<circle class="ol" r="7" fill="#ffd45a"/>`},
@@ -1807,7 +1859,7 @@ function stageP(p){let k=0;STAGES.forEach((st,i)=>{if(p>=st.min)k=i});return k}
 function setAqTheme(id){if(CTX==='home')state.fin.homeTheme=id;else curSav().theme=id}
 const curStage=()=>stageP(aq().p);
 const grand=()=>state.savings.reduce((a,s)=>a+savedOf(s),0);
-const unlocked=it=>it.season?seasonOwned(it.season):grand()>=it.at;
+const unlocked=it=>it.first?(state.demo||state.firstReward!==false):it.season?seasonOwned(it.season):grand()>=it.at;
 const curTheme=()=>TH.find(t=>t.id===aq().theme)||TH[0];
 const partOn=(a,th,k)=>a.p>=th.parts[k].at&&!a.off[th.id+':'+k];
 const stickOn=(a,st)=>a.p>=st.at&&!a.off['x:'+st.id];
@@ -1939,7 +1991,7 @@ function frame(now){
   state.axos.forEach((a,i)=>{
     const r=A[i],an=anim[i];if(!r||!an)return;const side=lay(i).side;
     an.joy=Math.max(0,an.joy-dt);
-    const ex=an.joy>0?'joy':EXS[st];
+    const ex=an.joy>0?'joy':(CTX==='home'&&MOODSAD)?'sad':EXS[st];
     if(an.ex!==ex){r.face.innerHTML=faceSVG(ex,r.er,a,i);r.eyes=r.face.querySelector('.eyes');an.ex=ex}
     const Pz=POSES[ex],k=Math.min(1,dt*5);
     an.arm+=(Pz.arm-an.arm)*k;an.gill+=(Pz.gill-an.gill)*k;an.tilt+=((ex==='sad'?-4*side:0)-an.tilt)*k;
@@ -2122,7 +2174,7 @@ function addMoney(amt){
     renderPanel();return}
   const bp=progress(sv),bs=stageOf(sv),tb=grand();
   const doneBefore=fillItems(sv).filter(x=>x.done).length;
-  sv.by[ax.id]=Math.round(((sv.by[ax.id]||0)+amt)*100)/100;sv.log.push({id:uid(),a:ax.id,v:amt,t:Date.now()});if(sv.log.length>60)sv.log.shift();save();
+  sv.by[ax.id]=Math.round(((sv.by[ax.id]||0)+amt)*100)/100;sv.log.push({id:uid(),a:ax.id,v:amt,t:Date.now()});if(sv.log.length>60)sv.log.shift();save();setTimeout(checkFirstReward,900);
   const newlyDone=fillItems(sv).slice(doneBefore).filter(x=>x.done).map(x=>x.it.name);
   const ap=progress(sv),as=stageOf(sv),ta=grand();
   const newA=[...th.parts,...STICKERS].filter(x=>x.at>bp&&x.at<=ap).map(x=>x.nome.toLowerCase());
@@ -2310,6 +2362,8 @@ const incomeM=()=>Math.max(receivedM(),expectedM());
 function incomeNow(){const k=MK();let v=receivedM();F.srcs.forEach(x=>{if(+x.expected>0){const got=recvIn(k).filter(r=>r.src===x.id).reduce((a,r)=>a+r.v,0);v+=Math.max(0,+x.expected-got)}});return v}
 const billsM=()=>F.bills.reduce((a,b)=>a+(+b.amount||0),0);
 const spendsIn=k=>F.spends.filter(s=>mKey(new Date(s.t))===k);
+const hasRecords=()=>!!(F.spends.length||F.recv.length||F.bills.some(b=>b.paid&&Object.keys(b.paid).length)||state.savings.some(s=>(s.log||[]).length));
+const isFresh=()=>!state.demo&&!hasRecords()&&!F.bills.length&&!HU().freshSkip;
 // Vista por pessoa (só neste telemóvel): null = todos; '' = Conjunto; id = uma pessoa
 let VIEW=(()=>{try{const v=localStorage.getItem('sav-view');return v===null?null:v}catch(e){return null}})();
 const viewOn=()=>VIEW!==null&&state.axos.length>1&&(VIEW===''||state.axos.some(a=>a.id===VIEW));
@@ -2389,7 +2443,7 @@ function renderHome(){
   const d=new Date(),k=MK(),day=d.getDate(),left_days=dim(d)-day+1;
   $('dateLine').textContent=monthName(d).replace(/^./,c=>c.toUpperCase());
   const M=incomeNow(),B=billsM(),V=spentM(),S=savedThisMonth(),P=planM(),keep=Math.max(Math.min(P,Math.max(0,M-B-V)),S);
-  const free=M-B-V-keep;
+  const free=M-B-V-keep;MOODSAD=M>0&&free<0&&!viewOn();
   $('leftMonth').textContent=M<=0&&!F.spends.length?'Vamos começar! 🦎':free>=0?'Ainda podes gastar '+fmt(free):'Passaste '+fmt(-free)+' do previsto';
   $('leftMonth').classList.toggle('neg',free<0);
   $('perDay').textContent=M<=0?(isSimple()?'Começa por registar o que recebes: toca em ＋ Registar.':'Começa por pôr os teus rendimentos aqui em baixo. Tudo o resto parte daí.')
@@ -2399,6 +2453,8 @@ function renderHome(){
   {const st=streak();$('streakChip').hidden=st<2;$('streakChip').textContent='🔥 '+st+' dias seguidos a registar'}
   renderRecap();
   renderPwBar();
+  const fresh=isFresh();document.body.classList.toggle('fresh',fresh);
+  if(fresh){$('leftMonth').textContent='Vamos começar! 🦎';$('leftMonth').classList.remove('neg');$('perDay').textContent='Regista o que recebeste este mês. Os axolotls têm uma surpresa à tua espera 🎁';$('heroAdd').textContent='＋ Registar o que recebi'}else $('heroAdd').textContent='＋ Registar';
   const recv=receivedM();
   const billLeft=F.bills.filter(b=>!b.paid[k]).reduce((a,b)=>a+(+b.amount||0),0);
   $('sumGrid').innerHTML='';
@@ -2408,9 +2464,21 @@ function renderHome(){
   {const bz=bizSpentM();$('bizLine').hidden=!(bz>0);$('bizLine').textContent='🏪 Negócio este mês: '+fmt(bz)+' (já incluído nos gastos do mês)'}
   const tp=tipsFor()[0];$('tipOfDay').hidden=!tp;if(tp)$('tipOfDay').textContent=tp.i+' '+tp.t+' Ver mais dicas ›';
   renderIncome();renderBills();renderSpend();refreshHomeAq();updateSecSums();
+  checkFirstReward();
 }
+function checkFirstReward(){
+  if(state.demo||state.firstReward!==false||!hasRecords())return;
+  state.firstReward=true;const who=[];state.axos.forEach(a=>{if(!a.acc||a.acc==='nenhum'){a.acc='laco';a.accColor=/^#ff[a-f0-9]{2}(e|d|c)/i.test(a.body||'')?'#e8326f':'#ff4f8b';who.push(a.name)}});save();
+  try{rebuildAll();renderScene();anim.forEach((an,i)=>{if(an){an.joy=3;pop(i,6,'heart')}})}catch(e){}
+  $('rwText').textContent=(state.axos.length>1?'Os vossos axolotls ganharam':'O teu axolotl ganhou')+' um laço. Há mais acessórios à espera: desbloqueiam-se à medida que poupam.';
+  const cf=document.querySelector('#rewardOv .confetti');cf.innerHTML='';if(!reduced){const C=['#f47fa4','#7f95e6','#5fc7a3','#f5a26b','#ffd45a','#b085e0'];for(let i=0;i<40;i++){const b=document.createElement('i');b.style.left=Math.random()*100+'%';b.style.background=C[i%6];b.style.animationDelay=(Math.random()*.6)+'s';b.style.animationDuration=(1.6+Math.random()*1.2)+'s';b.style.transform='rotate('+Math.random()*360+'deg)';cf.appendChild(b)}}
+  setTimeout(()=>{$('rewardOv').hidden=false;$('rwOk').focus()},350)}
+$('rwOk').addEventListener('click',()=>{$('rewardOv').hidden=true});
+$('rwAcc').addEventListener('click',()=>{$('rewardOv').hidden=true;showView('poupancas');state.tab='acc';setTimeout(()=>{try{openSheet('colecao')}catch(e){}},250)});
+if(state.firstReward===undefined){state.firstReward=state.demo||hasRecords();save()}
 function renderViewBar(){
-  const vb=$('viewBar'),vn=$('viewNote'),many=state.axos.length>1,on=viewOn();
+  const on=viewOn(),many=state.axos.length>1&&(on||new Set([...F.spends,...F.recv].map(x=>x.w||'')).size>=2),vb=$('viewBar'),vn=$('viewNote');
+  {const nn=$('nameNudge'),di=state.axos.findIndex(a=>/^(Pessoa \d+|Sem nome)$/.test((a.name||'Sem nome').trim()));nn.hidden=state.demo||di<0;nn.onclick=()=>{state.sel=di;save();openSheet('axo');setTimeout(()=>{try{$('name').focus();$('name').select()}catch(e){}},200)}}
   document.body.classList.toggle('viewing',on);
   vb.hidden=!many;vn.hidden=!on;if(!many)return;
   vb.innerHTML='<span class="vbl">👀 Ver as contas de</span>';
@@ -2562,7 +2630,7 @@ function renderBills(){
     ul.appendChild(li);
   };
   const group=(title,list,cls)=>{const t=list.reduce((a,b)=>a+(+b.amount||0),0),pd=list.filter(b=>b.paid[k]).reduce((a,b)=>a+(+b.amount||0),0);
-    const h=el('li','grpHead'+(cls?' '+cls:''));h.innerHTML='<b></b><span></span>';h.querySelector('b').textContent=title;h.querySelector('span').textContent='Liquidado '+fmt(pd)+' · Falta '+fmt(t-pd);ul.appendChild(h);list.forEach(addRow)};
+    const h=el('li','grpHead'+(cls?' '+cls:''));h.innerHTML='<b></b><span></span>';h.querySelector('b').textContent=title;h.querySelector('span').textContent='Pago '+fmt(pd)+' · Falta '+fmt(t-pd);ul.appendChild(h);list.forEach(addRow)};
   const biz=sorted.filter(b=>b.biz),per=sorted.filter(b=>!b.biz);
   if(on&&biz.length){if(per.length)group('Pessoais',per);group('🏪 Negócio',biz,'biz')}
   else sorted.forEach(addRow);
@@ -2703,10 +2771,11 @@ function renderLearn(){
   $('planCalc').innerHTML='';
   [['Rendimento por mês',M,''],['Despesas fixas',-B,''],['Gastos habituais do dia a dia',-V,''],['Margem de segurança (10%)',-Math.max(0,(M-B-V)*.1),''],['Podes poupar, de forma realista',cap,'tot']].forEach(([a,v,c])=>{
     const r=el('div','cl'+(c?' '+c:''));r.innerHTML='<span></span><b></b>';r.querySelector('span').textContent=a;r.querySelector('b').textContent=(v<0?'− ':'')+fmt(Math.abs(v));$('planCalc').appendChild(r)});
-  $('planExplain').textContent=prevMonths().some(k=>spendsIn(k).length)?'Calculado com a média dos teus gastos dos últimos meses.':'Ainda há pouco histórico, por isso uso os orçamentos das categorias ou o ritmo deste mês. Fica mais certeiro com o tempo.';
+  if(!state.demo&&!F.recv.length&&!F.spends.length&&!(M>0)){$('planWarn').textContent='';$('planCalc').innerHTML='<div class="planEmpty"><b>🦎 Ainda estou a conhecer-te</b><span>Regista o que recebes e os teus gastos durante uma semana. Depois faço-te aqui um plano realista: quanto podes poupar por mês sem apertar demasiado.</span></div>';$('planExplain').textContent=''}
+  else $('planExplain').textContent=prevMonths().some(k=>spendsIn(k).length)?'Calculado com a média dos teus gastos dos últimos meses.':'Ainda há pouco histórico, por isso uso os orçamentos das categorias ou o ritmo deste mês. Fica mais certeiro com o tempo.';
   const mx=Math.max(50,Math.ceil(Math.max(cap*1.6,P)/10)*10);
   $('planRange').max=mx;$('planRange').value=P;if(document.activeElement!==$('planNum'))$('planNum').value=P;
-  $('planWarn').textContent=cap<=0?'Neste momento não sobra margem. Começar com pouco (20 ou 30 € por mês) é melhor do que não começar.'
+  $('planWarn').textContent=(!state.demo&&!F.recv.length&&!F.spends.length&&!(M>0))?'':cap<=0?'Neste momento não sobra margem. Começar com pouco (20 ou 30 € por mês) é melhor do que não começar.'
     :P>cap*1.05?'É mais do que a folga habitual (cerca de '+fmt(cap)+'). Pode resultar, mas vão ter de cortar nos gastos do dia a dia. Um valor que consigam manter todos os meses vale mais.'
     :P<cap*.5&&cap>0?'Estás a guardar bem menos do que podias. Mesmo subir um pouco faz os sonhos chegarem meses mais cedo.':'Bom valor: cabe na vossa realidade e deixa margem para imprevistos.';
   [...$('planMode').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===(F.planMode||'juntas'))));
@@ -3183,7 +3252,7 @@ function updateSecSums(){
   const k=MK(),tot=billsM(),paid=paidBillsM(),today=new Date().toDateString();
   const got=receivedM(),exp=expectedM();
   set('inc','Recebido este mês: '+fmt(got)+(exp>got+.5?' (previsto cerca de '+fmt(Math.round(exp))+')':''));
-  set('bills',F.bills.length?'Liquidado '+fmt(paid)+'. Falta liquidar '+fmt(tot-paid)+'.':'Ainda sem contas.');
+  set('bills',F.bills.length?'Pago '+fmt(paid)+'. Falta pagar '+fmt(tot-paid)+'.':'Ainda sem contas.');
   set('spend','Hoje '+fmt(spendsIn(k).filter(x=>new Date(x.t).toDateString()===today).reduce((a,x)=>a+x.v,0))+'. Este mês '+fmt(spentM())+' no dia a dia.');
 }
 function applyHome(){
@@ -3245,7 +3314,7 @@ const OPTS={
   {k:'hist',l:'Histórico',hide:['#incHist']},
   {k:'help',l:'Textos de ajuda',hide:['.note']}]},
  bills:{title:'Despesas fixas',root:'[data-sec="bills"]',list:[
-  {k:'sum',l:'Liquidado, falta liquidar e barra',hide:['.split','.bar']},
+  {k:'sum',l:'Já pago, falta pagar e barra',hide:['.split','.bar']},
   {k:'due',l:'Dia de pagamento e avisos',hide:['.fdue','.badge']},
   {k:'help',l:'Textos de ajuda',hide:['.note']}]},
  spend:{title:'Gastos do dia a dia',root:'[data-sec="spend"]',names:'cat',list:[
@@ -3476,6 +3545,8 @@ $('modeSwitch').addEventListener('click',()=>setMode(isSimple()?'full':'simple')
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
 $('paidToggle').addEventListener('click',()=>{document.body.classList.toggle('showPaid');renderBills()});
 $('heroAdd').addEventListener('click',()=>openQA(receivedM()<=0&&!F.spends.length?'in':'out'));
+$('freshOut').addEventListener('click',()=>openQA('out'));
+$('freshSkip').addEventListener('click',()=>{HU().freshSkip=true;save();renderHome()});
 // --- hábito: dias seguidos a registar ---
 function dayKey(t){const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
 function streak(){const days=new Set([...F.spends,...F.recv].map(x=>dayKey(x.t)));state.savings.forEach(sv=>(sv.log||[]).forEach(m=>days.add(dayKey(m.t))));
@@ -3514,7 +3585,7 @@ function loadDemo(){
   state.savings=[{id:'s1',name:'Viagem a Bali',goal:2000,theme:'ferias',by:{a1:90,a2:60},off:{},log:[{id:uid(),a:'a1',v:90,t:at(2)},{id:uid(),a:'a2',v:60,t:at(5)}],items:[{id:uid(),name:'Voos',amount:900},{id:uid(),name:'Alojamento',amount:800},{id:uid(),name:'Passeios',amount:300}],deadline:d8.toISOString().slice(0,10)},
     {id:'s2',name:'Fundo de emergência',goal:1500,theme:'pirata',by:{a1:50},off:{},log:[{id:uid(),a:'a1',v:50,t:at(4)}],items:[]}];
   f.startedAt=Date.now()-20*864e5;f.bizAdded=true;
-  state.fin=f;state.demo=true;state.onboarded=true;state.cur=0;state.sel=0;state.view='inicio';state.homeUI={};
+  state.fin=f;state.demo=true;state.onboarded=true;state.firstReward=true;state.cur=0;state.sel=0;state.view='inicio';state.homeUI={};
   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}location.reload();
 }
 $('demoBar').hidden=!state.demo;
@@ -3556,7 +3627,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ======================================================================
 // ---------- Reportar um problema (Definições): abre o email do telemóvel ----------
 // ======================================================================
-const APP_BUILD='v37 (2026-11-26)';
+const APP_BUILD='v38 (2026-11-26)';
 const REPORT_TO='savealotl.support@gmail.com';
 let repKind='Problema';
 function techInfo(){let sync='desligada';try{sync=SYNC.on?'ligada ('+SYNC.status+')':'desligada'}catch(e){}
@@ -3765,7 +3836,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('monSheet').hidd
 // ---------- Premium: teste de 14 dias, subscrição e modo leitura ----------
 // ======================================================================
 const TRIAL_DAYS=14;
-const PW_SKUS={month:'premium_mensal',year:'premium_anual'};
+const PW_SKUS={month:'premium_mensal',year:'premium_anual',life:'premium_vitalicio'};
+const isLife=sku=>sku===PW_SKUS.life;
 const PW_DEFAULT={month:{value:3.99,cur:'EUR'},year:{value:29.99,cur:'EUR'}};
 // códigos de acesso (guardamos só a "impressão digital"; os códigos em si não estão aqui)
 const ACCESS_CODES={
@@ -3790,8 +3862,8 @@ if(!state.trial||!state.trial.start){state.trial={start:Date.now()};save()}
 // --- cobrança (Google Play dentro da app Android) ---
 let PW_PRICES=null,PW_REASON='';
 async function dgService(){if(!('getDigitalGoodsService' in window))return null;try{return await window.getDigitalGoodsService('https://play.google.com/billing')}catch(e){return null}}
-async function loadPrices(){const svc=await dgService();if(!svc)return;try{const d=await svc.getDetails([PW_SKUS.month,PW_SKUS.year]);const o={};
-  d.forEach(i=>{const k=i.itemId===PW_SKUS.month?'month':i.itemId===PW_SKUS.year?'year':null;if(k&&i.price)o[k]={value:+i.price.value,cur:i.price.currency}});if(o.month||o.year){PW_PRICES=Object.assign({},PW_DEFAULT,o);renderPaywall()}}catch(e){}}
+async function loadPrices(){const svc=await dgService();if(!svc)return;try{const d=await svc.getDetails([PW_SKUS.month,PW_SKUS.year,PW_SKUS.life]);const o={};
+  d.forEach(i=>{const k=i.itemId===PW_SKUS.month?'month':i.itemId===PW_SKUS.year?'year':i.itemId===PW_SKUS.life?'life':null;if(k&&i.price)o[k]={value:+i.price.value,cur:i.price.currency}});if(o.month||o.year){PW_PRICES=Object.assign({},PW_DEFAULT,o);renderPaywall()}}catch(e){}}
 function fmtPrice(v,cur){try{return new Intl.NumberFormat('pt-PT',{style:'currency',currency:cur||'EUR'}).format(v)}catch(e){return (Math.round(v*100)/100)+' '+(cur||'€')}}
 async function serverCall(action,token,sku){const url=billingUrl();if(!url)return {ok:false,err:'sem-servidor'};
   try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,sku})});return await r.json()}catch(e){return {ok:false,err:'rede'}}}
@@ -3807,7 +3879,7 @@ async function buyPlan(plan){const sku=PW_SKUS[plan],svc=await dgService();
     else{await resp.complete('fail');toast('Não conseguimos confirmar a compra. Se foste cobrada, toca em "Restaurar" daqui a pouco.')}
   }catch(e){if(e&&e.name==='AbortError')return;toast('A compra não foi concluída.')}}
 async function refreshSub(quiet){if(!pwOn())return;const svc=await dgService();let changed=false;
-  if(svc){try{const ps=await svc.listPurchases();const p=ps.find(x=>x.itemId===PW_SKUS.month||x.itemId===PW_SKUS.year);
+  if(svc){try{const ps=await svc.listPurchases();const p=ps.find(x=>x.itemId===PW_SKUS.life)||ps.find(x=>x.itemId===PW_SKUS.month||x.itemId===PW_SKUS.year);
     if(p){const r=await serverCall('acknowledge',p.purchaseToken,p.itemId);if(r&&r.ok){applySub(p.itemId,p.purchaseToken,r.active?(r.expiryMs||Date.now()+31*864e5):0);changed=true}}
     else if(state.sub&&state.sub.dev===localStorage.getItem('sav-dev')&&state.sub.until>0){state.sub.until=0;save();changed=true}}catch(e){}}
   else if(state.sub&&state.sub.token&&Date.now()-(state.sub.checkedAt||0)>6*3600e3){const r=await serverCall('status',state.sub.token,state.sub.sku);
@@ -3818,12 +3890,21 @@ async function redeemCode(raw){const code=String(raw||'').trim().toUpperCase().r
   let h='';try{h=await sha256(code)}catch(e){return false}const d=ACCESS_CODES[h];if(!d)return false;state.access={until:Date.now()+d*864e5,h:h.slice(0,8)};save();refreshPaywallUI();return true}
 // --- interface ---
 function refreshPaywallUI(){renderPwBar();renderPwSet();if(!$('paywall').hidden)renderPaywall()}
-function renderPwBar(){const b=$('pwBar');if(!b)return;const st=entState();b.className='pwBar'+(st.k==='locked'?' lock':'');
+function renderPwNudge(){const box=$('pwNudge');if(!box)return;const st=entState();box.hidden=true;if(st.k!=='trial')return;
+  let f={};try{f=JSON.parse(localStorage.getItem('sav-nudge')||'{}')}catch(e){}
+  const k=st.days<=2&&!f.d12?'d12':st.days<=TRIAL_DAYS-7&&!f.d7?'d7':null;if(!k)return;
+  const wk=Date.now()-7*864e5,n=[...F.spends,...F.recv].filter(x=>x.t>=wk).length,sv=grand();
+  box.innerHTML='<b></b><p></p><div class="pnB"><button type="button" class="cta">Ver planos</button><button type="button" class="linkBtn">Agora não</button></div>';
+  box.querySelector('b').textContent=k==='d7'?'🎉 Uma semana de Savealotl!':'⏳ O teu teste acaba '+(st.days===1?'amanhã':'daqui a '+st.days+' dias');
+  box.querySelector('p').textContent=k==='d7'?('Esta semana fizeste '+n+(n===1?' registo':' registos')+(sv>0?' e já tens '+fmt(sv)+' guardados':'')+'. Se está a ajudar, o Premium mantém tudo assim depois do teste.'):'Os teus dados são sempre teus e continuas a vê-los. Para continuares a registar, escolhe um plano quando te der jeito.';
+  const done=()=>{f[k]=1;try{localStorage.setItem('sav-nudge',JSON.stringify(f))}catch(e){}box.hidden=true};
+  box.querySelector('.cta').addEventListener('click',()=>{done();openPaywall('')});box.querySelector('.linkBtn').addEventListener('click',done);box.hidden=false}
+function renderPwBar(){renderPwNudge();const b=$('pwBar');if(!b)return;const st=entState();b.className='pwBar'+(st.k==='locked'?' lock':'');
   if(st.k==='trial'){b.hidden=false;b.textContent='🎁 Teste grátis: faltam '+st.days+(st.days===1?' dia':' dias')+' · Ver planos'}
   else if(st.k==='locked'){b.hidden=false;b.textContent='🔒 Modo leitura: o teu teste terminou · Subscrever'}
   else b.hidden=true}
 function renderPwSet(){const e=$('pwSetTxt');if(!e)return;const st=entState();
-  e.textContent=st.k==='off'?'O Premium ainda não está ativo nesta versão: podes usar tudo à vontade.':st.k==='trial'?'Teste grátis: faltam '+st.days+' dias. Depois escolhes um plano para continuares a registar.':st.k==='sub'?'✓ Subscrição ativa'+(state.sub&&state.sub.until?' até '+new Date(state.sub.until).toLocaleDateString('pt-PT')+'.':'.'):st.k==='access'?'✓ Acesso por código até '+new Date(state.access.until).toLocaleDateString('pt-PT')+'.':'O teu teste terminou. Em modo leitura podes ver e exportar os teus dados; para registar de novo escolhe um plano.'}
+  e.textContent=st.k==='off'?'O Premium ainda não está ativo nesta versão: podes usar tudo à vontade.':st.k==='trial'?'Teste grátis: faltam '+st.days+' dias. Depois escolhes um plano para continuares a registar.':st.k==='sub'?(state.sub&&isLife(state.sub.sku)?'✓ Premium para sempre. Obrigada! 💜':'✓ Subscrição ativa'+(state.sub&&state.sub.until?' até '+new Date(state.sub.until).toLocaleDateString('pt-PT')+'.':'.')):st.k==='access'?'✓ Acesso por código até '+new Date(state.access.until).toLocaleDateString('pt-PT')+'.':'O teu teste terminou. Em modo leitura podes ver e exportar os teus dados; para registar de novo escolhe um plano.'}
 function renderPaywall(){const box=$('pwBody');if(!box)return;const st=entState(),pr=PW_PRICES||PW_DEFAULT,twa=isTWA()&&!!billingUrl();box.innerHTML='';
   const m=pr.month,y=pr.year,save=Math.max(0,Math.round((1-y.value/(m.value*12))*100));
   const title=st.k==='locked'?'🔒 O teu teste terminou':st.k==='sub'||st.k==='access'?'✓ Tens o Premium':'⭐ Savealotl Premium';
@@ -3833,7 +3914,7 @@ function renderPaywall(){const box=$('pwBody');if(!box)return;const st=entState(
   const ul=el('ul','pwList');['Registar rendimentos, gastos e despesas fixas sem limites','Aquário, axolotls e acessórios, para o casal ou para o grupo','Sincronização entre os telemóveis pelo teu Google Drive','Poupanças, limites por categoria e comparação de meses','Listas de compras por secção do supermercado','Uma só subscrição serve o casal'].forEach(t=>{const li=el('li');li.textContent=t;ul.appendChild(li)});box.appendChild(ul);
   if(st.k!=='sub'&&st.k!=='access'){
     if(twa){const pl=el('div','pwPlans');
-      [['year',y,'por ano','Anual'+(save?' · poupas '+save+'%':''),true],['month',m,'por mês','Mensal',false]].forEach(([k,pp,per,lab,best])=>{const b=el('button','pwPlan'+(best?' best':''));b.type='button';b.innerHTML='<span class="pl"></span><b class="pv"></b><small class="pp"></small>';
+      [['year',y,'por ano','Anual'+(save?' · poupas '+save+'%':''),true],['month',m,'por mês','Mensal',false],...(pr.life?[['life',pr.life,'pagamento único','Para sempre',false]]:[])].forEach(([k,pp,per,lab,best])=>{const b=el('button','pwPlan'+(best?' best':''));b.type='button';b.innerHTML='<span class="pl"></span><b class="pv"></b><small class="pp"></small>';
         b.querySelector('.pl').textContent=lab;b.querySelector('.pv').textContent=fmtPrice(pp.value,pp.cur);b.querySelector('.pp').textContent=per+(k==='year'?' · '+fmtPrice(pp.value/12,pp.cur)+'/mês':'');b.addEventListener('click',()=>buyPlan(k));pl.appendChild(b)});box.appendChild(pl);
       const rs=el('button','ghostBtn');rs.type='button';rs.textContent='Restaurar compras';rs.addEventListener('click',async()=>{toast('A verificar…');await refreshSub(false);if(entState().k!=='sub')toast('Não encontrámos nenhuma subscrição ativa.')});box.appendChild(rs)}
     else{const n=el('p','note');n.style.textAlign='center';n.textContent='A subscrição faz-se na app da Savealotl na Play Store. Se o teu parceiro ou parceira já subscreveu, liga ao mesmo Google Drive e o Premium chega aqui também.';box.appendChild(n)}
@@ -3842,8 +3923,8 @@ function renderPaywall(){const box=$('pwBody');if(!box)return;const st=entState(
     cd.querySelector('.linkBtn').addEventListener('click',()=>{bx.hidden=!bx.hidden;if(!bx.hidden)inp.focus()});
     const go=async()=>{const ok=await redeemCode(inp.value);ms.textContent=ok?'✓ Código aceite. Obrigada!':'Esse código não é válido.';ms.className='pwMsg '+(ok?'ok':'err');if(ok)setTimeout(closePaywall,900)};
     cd.querySelector('.ghostBtn').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});box.appendChild(cd);
-    const lg=el('p','pwLegal');lg.innerHTML='A subscrição renova automaticamente e podes cancelá-la quando quiseres em Play Store → Pagamentos e subscrições. Preços com IVA. <a href="https://savealotl.app/privacidade" target="_blank" rel="noopener">Privacidade</a> · <a href="https://savealotl.app/termos" target="_blank" rel="noopener">Termos</a>';box.appendChild(lg)}
-  else{const mg=el('button','ghostBtn');mg.type='button';mg.textContent='Gerir a subscrição';mg.addEventListener('click',()=>{window.open('https://play.google.com/store/account/subscriptions','_blank')});box.appendChild(mg)}
+    const lg=el('p','pwLegal');lg.innerHTML='A subscrição renova automaticamente e podes cancelá-la quando quiseres em Play Store → Pagamentos e subscrições.'+(pr.life?' O plano Para sempre é um pagamento único, sem renovação.':'')+' Preços com IVA. <a href="https://savealotl.app/privacidade" target="_blank" rel="noopener">Privacidade</a> · <a href="https://savealotl.app/termos" target="_blank" rel="noopener">Termos</a>';box.appendChild(lg)}
+  else if(!(st.k==='sub'&&state.sub&&isLife(state.sub.sku))){const mg=el('button','ghostBtn');mg.type='button';mg.textContent='Gerir a subscrição';mg.addEventListener('click',()=>{window.open('https://play.google.com/store/account/subscriptions','_blank')});box.appendChild(mg)}
   const ct=el('button','cta');ct.type='button';ct.style.marginTop='14px';ct.textContent=st.k==='locked'?'Ver e exportar os meus dados':'Continuar';ct.addEventListener('click',closePaywall);box.appendChild(ct)}
 function openPaywall(why){PW_REASON=why||'';renderPaywall();$('paywall').hidden=false;$('paywall').scrollTop=0;document.body.classList.add('noscroll');loadPrices()}
 function closePaywall(){PW_REASON='';$('paywall').hidden=true;document.body.classList.remove('noscroll')}
@@ -3851,6 +3932,8 @@ $('pwClose').addEventListener('click',closePaywall);$('pwBar').addEventListener(
 $('pwSetPlans').addEventListener('click',()=>{closeSet();openPaywall('')});$('pwSetCode').addEventListener('click',()=>{closeSet();openPaywall('');setTimeout(()=>{const b=document.querySelector('#paywall .pwCode .linkBtn');if(b)b.click()},60)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('paywall').hidden)closePaywall()});
 refreshSub(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshSub(true);renderPwBar()}});
+(function(){const q=new URLSearchParams(location.search),ad=q.get('add'),T={gasto:'out',entrou:'in',guardei:'save'}[ad];
+  if(T){try{history.replaceState(null,'',location.pathname)}catch(e){}if(state.onboarded!==false)setTimeout(()=>{showView('inicio');openQA(T)},300)}})();
 (function(){const q=new URLSearchParams(location.search);try{
   if(q.has('paywall'))localStorage.setItem('sav-paywall',q.get('paywall')==='on'||q.get('paywall')==='1'?'1':'0');
   if(q.has('trial')){const v=q.get('trial');if(v==='')localStorage.removeItem('sav-trialtest');else localStorage.setItem('sav-trialtest',String(+v))}}catch(e){}})();
@@ -3882,8 +3965,8 @@ showView(state.view);
     [...$('wMode').children].forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.n===Math.min(n,3))));
     $('wNamesLabel').textContent=n===1?'Como te chamas?':'Como se chamam?';
     const box=$('wNames');box.innerHTML='';
-    for(let i=0;i<n;i++){const inp=document.createElement('input');inp.type='text';inp.maxLength=16;inp.className='wName';inp.placeholder=n===1?'O teu nome':'Nome '+(i+1);inp.value=names[i]||'';
-      inp.setAttribute('aria-label','Nome '+(i+1));inp.style.borderColor=MC[i%6][1];inp.addEventListener('input',e=>{names[i]=e.target.value});box.appendChild(inp)}
+    for(let i=0;i<n;i++){const inp=document.createElement('input');inp.type='text';inp.maxLength=16;inp.className='wName';inp.placeholder=n===1?'O teu nome':i===0?'O teu nome':n===2?'Nome do teu par':'Nome da pessoa '+(i+1);inp.value=names[i]||'';
+      inp.setAttribute('aria-label','Nome '+(i+1));inp.style.borderColor=MC[i%6][1];inp.addEventListener('input',e=>{names[i]=e.target.value;e.target.classList.remove('bad');$('wNameErr').hidden=true});box.appendChild(inp)}
     $('wMore').hidden=n<3;$('wAdd').hidden=n>=MAX;$('wRem').hidden=n<=3;
   }
   $('wMode').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;n=+b.dataset.n;draw();const f=$('wNames').querySelector('input');if(f)f.focus()});
@@ -3892,6 +3975,9 @@ showView(state.view);
   $('wPay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;[...$('wPay').children].forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
   $('wDemo').addEventListener('click',()=>loadDemo());
   $('wGo').addEventListener('click',()=>{
+    if(n>1){const miss=[];for(let i=0;i<n;i++)if(!(names[i]||'').trim())miss.push(i);
+      if(miss.length){const ins=$('wNames').querySelectorAll('input');miss.forEach(i=>ins[i]&&ins[i].classList.add('bad'));
+        $('wNameErr').textContent=n===2?'Escreve os dois nomes: cada um fica com o seu axolotl.':'Escreve o nome de cada pessoa: cada uma fica com o seu axolotl.';$('wNameErr').hidden=false;ins[miss[0]]&&ins[miss[0]].focus();return}}
     const ids=[];state.axos=[];
     for(let i=0;i<n;i++){const id='a'+uid();ids.push(id);const c=MC[i%6];
       state.axos.push({id,name:(names[i]||'').trim()||(n===1?'Eu':'Pessoa '+(i+1)),body:c[0],gills:c[1],acc:'nenhum',accColor:'#8fd3f4',hand:'',spots:false})}
