@@ -788,6 +788,54 @@ body.reordering .monArrow,body.reordering .rowBtns{display:none!important}
 .stack>section>.row .colBtn{max-width:100%;text-align:left}
 .monArrow{width:30px;height:30px;font-size:1.25rem}
 .stack>section>.row .secTitle,.stack>section>.row h2{text-wrap:balance}
+
+.pwBar{display:block;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:2px solid #f5c26b;background:#fff4dc;color:#8a5200;font:800 .88rem Nunito,sans-serif;text-align:center;cursor:pointer}
+.pwBar.lock{border-color:var(--over);background:#ffe9e9;color:#a02222}
+.pwBar[hidden]{display:none}
+.pwHead{text-align:center}
+.pwHead h1{margin:6px 0 4px}
+.pwSub{margin:0 0 10px}
+.pwWhy{text-align:center;font-weight:800;color:var(--accent);margin:0 0 8px}
+.pwList{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:7px}
+.pwList li{position:relative;padding-left:26px;font-weight:700;font-size:.93rem}
+.pwList li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:800}
+.pwPlans{display:grid;gap:10px;margin:6px 0 10px}
+.pwPlan{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l v" "p v";gap:2px 10px;align-items:center;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-family:inherit}
+.pwPlan.best{border-color:var(--accent);background:var(--surface);box-shadow:0 4px 14px rgba(228,87,140,.18)}
+.pwPlan .pl{grid-area:l;font-weight:800}
+.pwPlan .pv{grid-area:v;font-size:1.25rem;font-weight:800}
+.pwPlan .pp{grid-area:p;color:var(--muted);font-weight:700}
+.pwCode{text-align:center;margin-top:10px}
+.linkBtn{background:none;border:none;color:var(--muted);font:700 .9rem Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.pwCodeBox{display:flex;gap:8px;margin-top:6px}
+.pwCodeBox[hidden]{display:none}
+.pwCodeBox input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-transform:uppercase}
+.pwMsg{margin:6px 0 0;font-weight:700;min-height:1.2em}
+.pwMsg.ok{color:var(--good)}
+.pwMsg.err{color:var(--over)}
+.pwLegal{margin:14px 0 0;font-size:.76rem;line-height:1.45;color:var(--muted);text-align:center}
+.pwLegal a{color:var(--muted)}
+
+.invAcct.warn{color:var(--warn)}
+.invSteps{margin:10px 0 0}
+.invSteps summary{cursor:pointer;font-weight:800}
+.invSteps ol{margin:8px 0 0;padding-left:20px;line-height:1.5}
+.invSteps li{margin:4px 0}
+.setBtns a.ghostBtn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.monWho,.whoView{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.whoView{margin:12px 0 0}
+.whoView[hidden]{display:none}
+.wvl{flex-basis:100%;font:800 .82rem Nunito,sans-serif;color:var(--muted)}
+.whoList{display:grid;gap:8px;margin-top:6px}
+.whoRow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;text-align:left;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font-family:inherit;cursor:pointer}
+.whoRow .wn{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:800}
+.whoRow .wn i{width:12px;height:12px;border-radius:50%;border:2px solid #4b2a63;flex:none}
+.whoRow .wn em{margin-left:auto;font-style:normal;color:var(--muted);font-size:1.1rem}
+.whoRow .wc{display:grid;min-width:0}
+.whoRow .wc small{color:var(--muted);font-weight:700;font-size:.74rem}
+.whoRow .wc b{font-size:.95rem;overflow-wrap:anywhere}
+.badge.tap{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -795,6 +843,7 @@ body.reordering .monArrow,body.reordering .rowBtns{display:none!important}
   <div class="demoBar" id="demoBar" hidden><span>🧪 Estás a ver dados de exemplo</span><button type="button" id="demoStart">Começar a sério</button></div>
   <button type="button" class="syncBtn" id="syncBtn" data-st="off" aria-label="Definições e sincronização"><span aria-hidden="true">☁️</span><i></i></button>
   <section class="view" id="v-inicio" hidden>
+    <button type="button" class="pwBar" id="pwBar" hidden></button>
     <h1 class="sr" id="homeH">Início</h1>
     <div class="homeTop"><p class="dateLine" id="dateLine"></p><button type="button" class="mini-edit" id="homeCustom">⚙ Personalizar</button></div>
     <div class="stack">
@@ -807,6 +856,7 @@ body.reordering .monArrow,body.reordering .rowBtns{display:none!important}
         <p class="heroRec" id="heroRec"></p>
         <div class="heroRow"><span class="streak" id="streakChip" hidden></span><button type="button" class="cta heroAdd" id="heroAdd">＋ Registar</button></div>
         <div class="sumGrid" id="sumGrid"></div>
+        <div class="whoView" id="whoView" hidden></div>
         <p class="bizLine" id="bizLine" hidden></p>
         <button type="button" class="simBtn" data-go="simular">🧮 Recebi dinheiro: onde guardo?</button>
         <button type="button" class="tipBtn" id="tipOfDay" data-go="aprender"></button>
@@ -1066,9 +1116,24 @@ body.reordering .monArrow,body.reordering .rowBtns{display:none!important}
         <p class="syncState" id="syncState" aria-live="polite"></p>
         <div class="setBtns"><button type="button" class="cta" id="syncConnect">Ligar ao Google Drive</button><button type="button" class="ghostBtn" id="syncNowBtn">Sincronizar agora</button><button type="button" class="ghostBtn" id="syncOff">Desligar</button></div>
       </section>
+      <section class="setBlock" id="invSec"><h3 class="h3">💌 Convidar parceiro/a</h3>
+        <p class="note">Para verem os mesmos dados, os dois entram com a <b>mesma conta Google</b>. Dica: criem uma conta Google só para a Savealotl, com verificação em dois passos. Com o Premium, a subscrição passa também para o outro telemóvel.</p>
+        <p class="note invAcct" id="invAcct"></p>
+        <div class="setBtns"><button type="button" class="ghostBtn" id="invSend">Enviar convite</button><button type="button" class="ghostBtn" id="invCopy">Copiar mensagem</button><a class="ghostBtn" id="invWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+        <details class="invSteps"><summary>Ver os passos</summary><ol>
+          <li>No telemóvel do/a parceiro/a, abrir o link da app (Chrome no Android, Safari no iPhone).</li>
+          <li>Instalar: no Android, menu ⋮ → «Instalar app»; no iPhone, Partilhar → «Adicionar ao ecrã principal».</li>
+          <li>Tocar em «Já usamos a Savealotl noutro telemóvel».</li>
+          <li>Entrar com <b>a mesma conta Google</b>. Os dados aparecem em poucos segundos.</li>
+        </ol></details>
+      </section>
       <section class="setBlock"><h3 class="h3">💾 Cópia de segurança</h3>
         <p class="note">Guarda um ficheiro com todos os dados, ou recupera uma cópia antiga.</p>
         <div class="setBtns"><button type="button" class="ghostBtn" id="expBtn">Descarregar cópia</button><button type="button" class="ghostBtn" id="impBtn">Recuperar cópia</button><input type="file" id="impFile" accept="application/json,.json" hidden></div>
+      </section>
+      <section class="setBlock"><h3 class="h3">⭐ Savealotl Premium</h3>
+        <p class="note" id="pwSetTxt"></p>
+        <div class="setBtns"><button type="button" class="ghostBtn" id="pwSetPlans">Ver planos</button><button type="button" class="ghostBtn" id="pwSetCode">Tenho um código</button></div>
       </section>
       <section class="setBlock"><h3 class="h3">🏪 Negócio</h3>
         <p class="note">Se também controlas despesas de um negócio, liga esta opção para ter a categoria Negócio e um grupo à parte nas despesas fixas. Desligada, fica tudo escondido.</p>
@@ -1167,6 +1232,12 @@ body.reordering .monArrow,body.reordering .rowBtns{display:none!important}
     <p id="repStatus" role="status" aria-live="polite"></p>
     <button type="button" class="cta" id="repSend">Enviar</button>
     <p class="note repHint">Se o email não abrir, escreve-nos diretamente para <b>savealotl.support@gmail.com</b>.</p>
+  </div>
+</div>
+<div class="pageOv" id="paywall" hidden>
+  <div class="pageBox" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <button type="button" class="pageBack" id="pwClose">‹ Voltar</button>
+    <div id="pwBody"></div>
   </div>
 </div>
 <div class="reorderBar" id="reorderBar" hidden><span>↕ Arrasta os blocos para a ordem que preferires</span><button type="button" id="reorderDone">Pronto</button></div>
@@ -2020,6 +2091,7 @@ function renderPanel(){
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;state.tab=b.dataset.tab;save();renderPanel()});
 function addMoney(amt){
+  if(!gate('guardar dinheiro na poupança'))return;
   const sv=curSav(),th=curTheme(),ax=cur();
   if(!(Math.abs(amt)>0))return;
   if(amt<0){const mine=sv.by[ax.id]||0;const v=Math.min(-amt,mine);
@@ -2065,6 +2137,7 @@ $('customAmt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefau
 renderQuick();
 $('reset').addEventListener('click',()=>{curSav().by={};curSav().log=[];save();rebuildAll();renderScene();renderPanel();toast('Poupança recomeçada (teste).')});
 $('newSav').addEventListener('click',()=>{
+  if(!gate('criar uma poupança'))return;
   if(state.savings.length>=MAXSAV){toast('Podes ter até '+MAXSAV+' poupanças.');return}
   const used=state.savings.map(s=>s.theme);const th=TH.find(x=>!used.includes(x.id))||TH[0];
   state.savings.push({id:uid(),name:'Nova poupança',goal:1000,theme:th.id,by:{},off:{},log:[],items:[]});save();
@@ -2299,11 +2372,16 @@ function renderHome(){
   $('heroRec').textContent='Recebido este mês: '+fmt(receivedM());
   {const st=streak();$('streakChip').hidden=st<2;$('streakChip').textContent='🔥 '+st+' dias seguidos a registar'}
   renderRecap();
+  renderPwBar();
   const recv=receivedM();
   const billLeft=F.bills.filter(b=>!b.paid[k]).reduce((a,b)=>a+(+b.amount||0),0);
   $('sumGrid').innerHTML='';
   [['Recebido',fmt(recv),M>recv+.5?'faltam receber '+fmt(M-recv):'este mês'],['Despesas fixas',fmt(B),!F.bills.length?'ainda sem contas':billLeft>0?'faltam '+fmt(billLeft):'tudo pago ✓'],['Gastos do mês',fmt(V+paidBillsM()),paidBillsM()>0?'contas pagas '+fmt(paidBillsM())+' + dia a dia '+fmt(V):'até hoje'],['Poupança',fmt(S),'plano: '+fmt(P)]]
     .forEach(([a,b,c],ix)=>{const t=el('div','tile');t.dataset.k=['rec','bills','spent','save'][ix];t.innerHTML='<small></small><b></b><span></span>';t.querySelector('small').textContent=a;t.querySelector('b').textContent=b;t.querySelector('span').textContent=c;$('sumGrid').appendChild(t)});
+  {const wv=$('whoView');wv.innerHTML='';wv.hidden=!(state.axos.length>1);
+    if(!wv.hidden){const lb=el('span','wvl');lb.textContent='Ver só as contas de';wv.appendChild(lb);
+      [...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{const b=el('button','pchip');b.type='button';b.innerHTML='<i></i><span></span>';b.querySelector('i').style.background=c;b.querySelector('span').textContent=n;
+        b.addEventListener('click',()=>openMonth(MK(),null,id));wv.appendChild(b)})}}
   {const bz=bizSpentM();$('bizLine').hidden=!(bz>0);$('bizLine').textContent='🏪 Negócio este mês: '+fmt(bz)+' (já incluído nos gastos do mês)'}
   const tp=tipsFor()[0];$('tipOfDay').hidden=!tp;if(tp)$('tipOfDay').textContent=tp.i+' '+tp.t+' Ver mais dicas ›';
   renderIncome();renderBills();renderSpend();refreshHomeAq();updateSecSums();
@@ -2330,7 +2408,7 @@ function renderIncome(){
     const b=el('button','fpill'+(miss<=0?' done':''));b.type='button';
     b.innerHTML='<span class="em"></span><span class="ft"></span><b></b>';b.querySelector('.em').textContent=x.emoji||'💼';
     b.querySelector('.ft').textContent=miss<=0?x.name+' deste mês':x.name+': já recebi?';b.querySelector('b').textContent=miss<=0?'✓ '+fmt(+x.expected):'+'+fmt(miss);
-    if(miss>0)b.addEventListener('click',()=>{const w=F.inWho??F.payer??'';F.recv.push({id:uid(),src:x.id,v:miss,t:Date.now(),w,per:'mes'});save();renderHome();toast((x.emoji||'💼')+' '+x.name+' recebido: +'+fmt(miss)+'.')});
+    if(miss>0)b.addEventListener('click',()=>{if(!gate('registar o que recebeste'))return;const w=F.inWho??F.payer??'';F.recv.push({id:uid(),src:x.id,v:miss,t:Date.now(),w,per:'mes'});save();renderHome();toast((x.emoji||'💼')+' '+x.name+' recebido: +'+fmt(miss)+'.')});
     else b.disabled=true;fp.appendChild(b)});
   const g=$('srcGrid');g.innerHTML='';g.hidden=editSrc;
   visSrcs().forEach(sr=>{const b=el('button','cat');b.dataset.id=sr.id;b.type='button';b.innerHTML='<span class="em"></span><span class="cn"></span>';b.querySelector('.em').textContent=sr.emoji||'💰';b.querySelector('.cn').textContent=sr.name;
@@ -2353,6 +2431,7 @@ function renderIncome(){
   renderHist('inc');
 }
 function addRecv(sr){
+  if(!gate('registar o que recebeste'))return;
   const inp=$('inAmt'),v=money(inp.value);
   if(!(v>0)){inp.focus();toast('Escreve primeiro quanto recebeste, depois toca na fonte.');return}
   const w=F.inWho??F.payer??'';F.recv.push({id:uid(),src:sr.id,v,t:Date.now(),w});inp.value='';save();renderHome();
@@ -2426,7 +2505,11 @@ function renderBills(){
     q('.fname').value=b.name;q('.famt').value=b.amount;q('.fdn').value=b.due||'';q('.fdn').setAttribute('aria-label','Dia do pagamento');
     q('.bizTag').setAttribute('aria-pressed',String(!!b.biz));q('.bizTag').setAttribute('aria-label',b.biz?'Passar para despesas pessoais':'Passar para despesas do negócio');q('.bizTag').addEventListener('click',()=>{b.biz=!b.biz;save();renderHome()});
     q('.badge').textContent=p?'Pago':late?'Já passou do dia '+b.due:b.due?(b.due===day?'Vence hoje':'Vence dia '+b.due):'';
-    q('.tick').addEventListener('click',()=>{if(p)delete b.paid[k];else b.paid[k]=true;save();renderHome();if(!p)toast('✓ '+(b.name||'Despesa')+' liquidada. Faltam '+fmt(F.bills.filter(x=>!x.paid[k]).reduce((a,x)=>a+(+x.amount||0),0))+' este mês.')});
+    if(p&&state.axos.length>1){const bd=q('.badge'),by=(b.paidBy&&b.paidBy[k])||'',order=[...state.axos.map(a=>a.id),''];
+      bd.textContent='Pago · '+(whoName(by)||'Conjunto');bd.classList.add('tap');bd.setAttribute('role','button');bd.tabIndex=0;bd.setAttribute('aria-label','Pago por '+(whoName(by)||'Conjunto')+'. Toca para mudar quem pagou');
+      const cyc=()=>{const nx=order[(Math.max(0,order.indexOf(by))+1)%order.length];b.paidBy=b.paidBy||{};b.paidBy[k]=nx;save();renderHome()};
+      bd.addEventListener('click',cyc);bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cyc()}})}
+    q('.tick').addEventListener('click',()=>{if(!gate('marcar a despesa como paga'))return;if(p){delete b.paid[k];if(b.paidBy)delete b.paidBy[k]}else{b.paid[k]=true;if(state.axos.length>1){b.paidBy=b.paidBy||{};b.paidBy[k]=F.payer||''}}save();renderHome();if(!p)toast('✓ '+(b.name||'Despesa')+' liquidada. Faltam '+fmt(F.bills.filter(x=>!x.paid[k]).reduce((a,x)=>a+(+x.amount||0),0))+' este mês.')});
     q('.fname').addEventListener('change',e=>{b.name=e.target.value.trim()||b.name;save()});
     q('.famt').addEventListener('change',e=>{b.amount=Math.max(0,money(e.target.value)||0);save();renderHome()});
     q('.fdn').addEventListener('change',e=>{const v=parseInt(e.target.value,10);b.due=v>=1&&v<=31?v:null;save();renderHome()});
@@ -2439,7 +2522,7 @@ function renderBills(){
   if(on&&biz.length){if(per.length)group('Pessoais',per);group('🏪 Negócio',biz,'biz')}
   else sorted.forEach(addRow);
 }
-function addBill(biz){F.bills.push({id:uid(),name:'',amount:0,due:null,paid:{},biz:!!biz});save();renderHome();const l=[...document.querySelectorAll('#billList .fname')].find(x=>!x.value);if(l)l.focus()}
+function addBill(biz){if(!gate('acrescentar uma despesa fixa'))return;F.bills.push({id:uid(),name:'',amount:0,due:null,paid:{},biz:!!biz});save();renderHome();const l=[...document.querySelectorAll('#billList .fname')].find(x=>!x.value);if(l)l.focus()}
 $('billAdd').addEventListener('click',()=>addBill(false));
 $('billAddBiz').addEventListener('click',()=>addBill(true));
 // Gastos do dia a dia
@@ -2496,6 +2579,7 @@ function renderSpend(){
 }
 function limitLevel(sm,bg){return !(bg>0)?'':sm>bg?'over':sm>=bg*.8?'warn':''}
 function addSpend(c){
+  if(!gate('registar um gasto'))return;
   const inp=$('spAmt'),v=money(inp.value);
   if(!(v>0)){inp.focus();toast('Escreve primeiro quanto gastaste, depois toca na categoria.');return}
   const nt=$('spNote').value.trim();const sp={id:uid(),c:c.id,v,t:Date.now(),w:F.payer||''};if(nt)sp.note=nt;F.spends.push(sp);inp.value='';$('spNote').value='';save();renderHome();
@@ -2732,9 +2816,10 @@ $('simMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');i
 $('simRec').addEventListener('change',e=>{SM.rec=e.target.checked;save();renderSim()});
 $('simSrc').addEventListener('change',e=>{SM.src=e.target.value;save()});
 $('simApply').addEventListener('click',()=>{
+  if(!gate('aplicar a divisão'))return;
   const R=simCompute(),k=MK(),who=SM.who??F.payer??(state.axos[0]&&state.axos[0].id),now=Date.now();
   R.goals.filter(g=>g.a>0).forEach(g=>{const sv=g.s;sv.by[who]=Math.round(((sv.by[who]||0)+g.a)*100)/100;sv.log.push({id:uid(),a:who,v:g.a,t:now});if(sv.log.length>60)sv.log.shift()});
-  R.chosen.forEach(b=>{b.paid[k]=true});
+  R.chosen.forEach(b=>{b.paid[k]=true;if(state.axos.length>1){b.paidBy=b.paidBy||{};b.paidBy[k]=who||''}});
   if(SM.rec&&R.recv>0)F.recv.push({id:uid(),src:SM.src||(F.srcs[0]&&F.srcs[0].id)||'',v:R.recv,t:now,w:who});
   const n=R.goals.filter(g=>g.a>0).length;
   SM.amt='';SM.other='';SM.bills={};SM.rec=false;save();renderSim();
@@ -2846,7 +2931,7 @@ function renderLists(){
   const open=L.items.filter(i=>!i.done),dn=L.items.filter(i=>i.done);
   if(mode==='sec'){AISLES.forEach(A=>{const g=open.filter(i=>aisleOf(i)===A.id);if(!g.length)return;const h=el('li','lsec');h.dataset.a=A.id;h.innerHTML='<span></span><small></small>';h.querySelector('span').textContent=A.e+' '+A.n;h.querySelector('small').textContent=g.length;ul.appendChild(h);g.forEach(addRow)})}else open.forEach(addRow);
   if(dn.length){const dh=el('li','ldonehead');dh.textContent='✓ No carrinho ('+dn.length+')';ul.appendChild(dh);dn.forEach(addRow)}
-  const add=()=>{const v=q('.lnew').value;const parts=v.split(/[,;\n]/).map(t=>t.trim()).filter(Boolean);if(!parts.length){q('.lnew').focus();return}
+  const add=()=>{if(!gate('juntar itens à lista'))return;const v=q('.lnew').value;const parts=v.split(/[,;\n]/).map(t=>t.trim()).filter(Boolean);if(!parts.length){q('.lnew').focus();return}
     parts.forEach(t=>L.items.push({id:uid(),t,done:false}));save();renderLists();$('lBody').querySelector('.lnew').focus()};
   q('.ladd button').addEventListener('click',add);q('.lnew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
   if(L.total)q('.ltot').value=L.total;q('.ltot').addEventListener('input',e=>{L.total=e.target.value;save()});
@@ -2856,6 +2941,7 @@ function renderLists(){
   const cl=q('.lcarry');cl.hidden=!left;cl.querySelector('input').checked=carry;cl.querySelector('span:last-child').textContent='Passar '+(left===1?'o item que falta':'os '+left+' itens que faltam')+' para uma lista nova';
   cl.querySelector('input').addEventListener('change',e=>{carry=e.target.checked});
   q('.lok').addEventListener('click',()=>{
+    if(!gate('concluir a lista e registar o gasto'))return;
     const v=money(q('.ltot').value);if(!(v>0)){q('.ltot').focus();toast('Escreve quanto pagaste no fim das compras.');return}
     const c=catOf(L.cat),sp={id:uid(),c:L.cat,v,t:Date.now(),w:L.w??F.payer??'',note:L.name};F.spends.push(sp);
     L.done=true;L.doneAt=Date.now();L.total=v;L.spendId=sp.id;
@@ -2881,7 +2967,7 @@ function renderDoneLists(){
   box.appendChild(ul);
   if(dl.length>1){const b=el('button','hmore');b.type='button';b.textContent=doneOpen?'Fechar ▴':'Ver todas ('+dl.length+') ▾';b.addEventListener('click',()=>{doneOpen=!doneOpen;renderDoneLists()});box.appendChild(b)}
 }
-$('newList').addEventListener('click',()=>{newList('Nova lista',[]);renderLists();const n=$('lBody').querySelector('.lname');if(n){n.focus();n.select()}});
+$('newList').addEventListener('click',()=>{if(!gate('criar uma lista'))return;newList('Nova lista',[]);renderLists();const n=$('lBody').querySelector('.lname');if(n){n.focus();n.select()}});
 
 // ======================================================================
 // ---------- Registo rápido: botão + em todos os ecrãs ----------
@@ -2924,7 +3010,7 @@ function qaKey(x){let v=QA.v;
   else if(x===','||x==='.'){if(!v.includes('.'))v=(v||'0')+'.'}
   else{if(v.includes('.')&&v.split('.')[1].length>=2)return;if(v==='0')v='';if(v.replace('.','').length>=7)return;v+=x}
   QA.v=v;qaShow()}
-function openQA(type){if(type)F.qa.t=type;$('qaNote').value='';QA.v='';QA.d=0;QA.date=null;QA.per='dia';$('qaDateIn').value='';$('qaSheet').hidden=false;document.body.classList.add('noscroll');renderQA();setTimeout(()=>$('qaClose').focus(),60)}
+function openQA(type){if(!gate('registar'))return;if(type)F.qa.t=type;$('qaNote').value='';QA.v='';QA.d=0;QA.date=null;QA.per='dia';$('qaDateIn').value='';$('qaSheet').hidden=false;document.body.classList.add('noscroll');renderQA();setTimeout(()=>$('qaClose').focus(),60)}
 function closeQA(){$('qaSheet').hidden=true;document.body.classList.remove('noscroll');$('fab').focus()}
 function qaWhen(){if(QA.date){const [y,m,d]=QA.date.split('-').map(Number);const n=new Date();return new Date(y,m-1,d,n.getHours(),n.getMinutes()).getTime()}return Date.now()-QA.d*864e5}
 $('fab').addEventListener('click',()=>openQA());
@@ -3424,7 +3510,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ======================================================================
 // ---------- Reportar um problema (Definições): abre o email do telemóvel ----------
 // ======================================================================
-const APP_BUILD='v33 (2026-11-09)';
+const APP_BUILD='v36 (2026-11-15)';
 const REPORT_TO='savealotl.support@gmail.com';
 let repKind='Problema';
 function techInfo(){let sync='desligada';try{sync=SYNC.on?'ligada ('+SYNC.status+')':'desligada'}catch(e){}
@@ -3547,11 +3633,12 @@ const keyDate=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1)}
 const prevKey=k=>{const d=keyDate(k);d.setMonth(d.getMonth()-1);return mKey(d)};
 const nextKey=k=>{const d=keyDate(k);d.setMonth(d.getMonth()+1);return mKey(d)};
 const capM=k=>monthName(keyDate(k)).replace(/^./,c=>c.toUpperCase());
-function monthStats(k,cut){
+function monthStats(k,cut,who){
   const inM=t=>{const d=new Date(t);return mKey(d)===k&&(!cut||d.getDate()<=cut)};
-  const rec=F.recv.filter(r=>inM(r.t)),sp=F.spends.filter(x=>inM(x.t));
-  const bl=F.bills.filter(b=>b.paid&&b.paid[k]).map(b=>({b,v:+b.amount||0}));
-  let saved=0;const sv=[];state.savings.forEach(s=>{let t=0;(s.log||[]).forEach(m=>{if(inM(m.t))t+=m.v});if(Math.abs(t)>0.004){sv.push({s,v:t});saved+=t}});
+  const anyW=who===undefined||who===null,isW=w=>anyW||(w||'')===who;
+  const rec=F.recv.filter(r=>inM(r.t)&&isW(r.w)),sp=F.spends.filter(x=>inM(x.t)&&isW(x.w));
+  const bl=F.bills.filter(b=>b.paid&&b.paid[k]&&isW(b.paidBy&&b.paidBy[k])).map(b=>({b,v:+b.amount||0}));
+  let saved=0;const sv=[];state.savings.forEach(s=>{let t=0;(s.log||[]).forEach(m=>{if(inM(m.t)&&isW(m.a))t+=m.v});if(Math.abs(t)>0.004){sv.push({s,v:t});saved+=t}});
   const byCat={},bySrc={};sp.forEach(x=>{byCat[x.c]=(byCat[x.c]||0)+x.v});rec.forEach(r=>{const id=r.src||'';bySrc[id]=(bySrc[id]||0)+r.v});
   return {k,rec:rec.reduce((a,r)=>a+r.v,0),spend:sp.reduce((a,x)=>a+x.v,0),bills:bl.reduce((a,x)=>a+x.v,0),billList:bl,saved,sv,byCat,bySrc};
 }
@@ -3563,7 +3650,7 @@ function deltaTxt(cur,prev,kind){const d=Math.round((cur-prev)*100)/100;if(Math.
 function monthChart(box,selK){
   let end=selK;for(let i=0;i<2&&nextKey(end)<=MK();i++)end=nextKey(end);
   const ks=[];let x=end;for(let i=0;i<6;i++){ks.unshift(x);x=prevKey(x)}
-  const st=ks.map(m=>monthStats(m)),mx=Math.max(1,...st.map(q=>Math.max(q.rec,q.spend+q.bills)));
+  const st=ks.map(m=>monthStats(m,0,MON.who)),mx=Math.max(1,...st.map(q=>Math.max(q.rec,q.spend+q.bills)));
   const ch=el('div','cmpChart');ch.setAttribute('role','group');ch.setAttribute('aria-label','Recebido e gasto por mês');
   st.forEach(q=>{const col=el('button','cmpCol'+(q.k===selK?' sel':'')+(q.k===MK()?' cur':''));col.type='button';col.dataset.k=q.k;
     const exp=q.spend+q.bills;col.innerHTML='<span class="bars"><i class="b rec"></i><i class="b exp"></i></span><small></small>';
@@ -3573,17 +3660,23 @@ function monthChart(box,selK){
   box.appendChild(ch);const lg=el('p','cmpLegend');lg.innerHTML='<span class="lg rec"></span>Recebido <span class="lg exp"></span>Gastos';box.appendChild(lg);
 }
 // --- folha do mês ---
-const MON={k:null,cmp:'prev',focus:null};
-function openMonth(k,focus){MON.k=k||MK();MON.cmp='prev';MON.focus=focus||null;renderMonth();$('monSheet').hidden=false;document.body.classList.add('noscroll');
+const MON={k:null,cmp:'prev',focus:null,who:null};
+function openMonth(k,focus,who){MON.k=k||MK();MON.cmp='prev';MON.focus=focus||null;MON.who=who===undefined?null:who;renderMonth();$('monSheet').hidden=false;document.body.classList.add('noscroll');
   setTimeout(()=>{const box=$('monBody'),map={spend:'Gastos por categoria',inc:'De onde veio o dinheiro',bills:'Despesas fixas pagas'};
     if(MON.focus&&map[MON.focus]){const h=[...box.querySelectorAll('.flabel')].find(e=>e.textContent===map[MON.focus]);if(h)box.scrollTop+=h.getBoundingClientRect().top-box.getBoundingClientRect().top-10}else $('monClose').focus()},50)}
 function closeMonth(){$('monSheet').hidden=true;document.body.classList.remove('noscroll')}
 function renderMonth(){
   const all=monthRange(),k=MON.k,box=$('monBody'),sc=box.scrollTop;box.innerHTML='';
-  $('monTitle').textContent=capM(k);monthChart(box,k);$('monPrev').disabled=!(all.indexOf(k)>0);$('monNext').disabled=!(all.indexOf(k)<all.length-1);
+  const many=state.axos.length>1;if(!many||(MON.who&&!state.axos.some(a=>a.id===MON.who)))MON.who=null;
+  const W=MON.who,filt=W!==null;
+  $('monTitle').textContent=capM(k);
+  if(many){const wr=el('div','monWho');wr.setAttribute('role','group');wr.setAttribute('aria-label','Ver as contas de');
+    [[null,'Todos',''],...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{const b=el('button','pchip');b.type='button';b.setAttribute('aria-pressed',String(W===id));
+      b.innerHTML=(id===null?'':'<i></i>')+'<span></span>';if(id!==null)b.querySelector('i').style.background=c;b.querySelector('span').textContent=n;b.addEventListener('click',()=>{MON.who=id;renderMonth()});wr.appendChild(b)});box.appendChild(wr)}
+  monthChart(box,k);$('monPrev').disabled=!(all.indexOf(k)>0);$('monNext').disabled=!(all.indexOf(k)<all.length-1);
   const ck=MON.cmp==='none'?null:(MON.cmp==='prev'?prevKey(k):MON.cmp);
   const cut=(k===MK()||ck===MK())?new Date().getDate():0;
-  const A=monthStats(k,cut),B=ck?monthStats(ck,cut):null;
+  const A=monthStats(k,cut,W),B=ck?monthStats(ck,cut,W):null;
   const row=el('label','monCmp');row.innerHTML='<span>Comparar com</span><select id="monCmpSel"></select>';
   const sel=row.querySelector('select');
   const opts=[['prev','Mês anterior ('+capM(prevKey(k))+')']].concat(all.filter(m=>m!==k&&m!==prevKey(k)).reverse().map(m=>[m,capM(m)]),[['none','Sem comparação']]);
@@ -3592,8 +3685,15 @@ function renderMonth(){
   if(cut){const n=el('p','note');n.style.margin='0 0 8px';n.textContent='Como um dos meses ainda está a decorrer, comparamos só até ao dia '+cut+'.';box.appendChild(n)}
   const sobrou=A.rec-A.bills-A.spend-A.saved,sobrouB=B?B.rec-B.bills-B.spend-B.saved:0;
   const cards=[['Recebido',A.rec,B&&B.rec,'more'],['Despesas fixas pagas',A.bills,B&&B.bills,'less'],['Gastos do dia a dia',A.spend,B&&B.spend,'less'],['Poupado',A.saved,B&&B.saved,'more'],[sobrou>=0?'Sobrou':'Faltou',Math.abs(sobrou),B?Math.abs(sobrouB):null,sobrou>=0?'more':'less']];
+  if(filt){cards.pop();const n=el('p','note');n.style.margin='0 0 8px';n.textContent=W===''?'Só o que foi registado como Conjunto. O que está em nome de cada pessoa não entra aqui.':'Só o que foi registado em nome de '+whoName(W)+'. O que está como Conjunto não entra aqui.';box.appendChild(n)}
   const g=el('div','monCards');cards.forEach(([n,v,pv,kind])=>{const c=el('div','mcard');c.innerHTML='<span class="kl"></span><b class="kv"></b><span class="kd"></span>';c.querySelector('.kl').textContent=n;c.querySelector('.kv').textContent=fmt(v);
     const d=c.querySelector('.kd');if(pv!==null&&pv!==undefined&&B){const x=deltaTxt(v,pv,kind);d.textContent=x.t;d.className='kd '+x.c}else d.textContent='';g.appendChild(c)});box.appendChild(g);
+  if(many&&!filt){const h=el('span','flabel');h.style.cssText='display:block;margin-top:14px';h.textContent='Por pessoa';box.appendChild(h);
+    const wl=el('div','whoList');[...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{const q=monthStats(k,cut,id);
+      const b=el('button','whoRow');b.type='button';b.innerHTML='<span class="wn"><i></i><span></span><em>›</em></span><span class="wc"><small>Recebeu</small><b></b></span><span class="wc"><small>Gastou</small><b></b></span><span class="wc"><small>Poupou</small><b></b></span>';
+      b.querySelector('i').style.background=c;b.querySelector('.wn span').textContent=n;const bs=b.querySelectorAll('.wc b');bs[0].textContent=fmt(q.rec);bs[1].textContent=fmt(q.spend+q.bills);bs[2].textContent=fmt(q.saved);
+      b.setAttribute('aria-label','Ver só as contas de '+n);b.addEventListener('click',()=>{MON.who=id;renderMonth();$('monBody').scrollTop=0});wl.appendChild(b)});box.appendChild(wl);
+    const n=el('p','note');n.textContent='Toca num nome para ver só as contas dessa pessoa. «Gastou» junta o dia a dia e as despesas fixas que marcou como pagas.';box.appendChild(n)}
   const sec=(title,lines,empty)=>{const h=el('span','flabel');h.style.cssText='display:block;margin-top:14px';h.textContent=title;box.appendChild(h);
     if(!lines.length){const e=el('p','note');e.textContent=empty;box.appendChild(e);return}const ul=el('ul','monList');lines.forEach(([em,nm,v,pv,kind,w])=>{const li=el('li');li.innerHTML='<span class="em"></span><span class="mn"></span><b></b><span class="kd"></span>';li.querySelector('.em').textContent=em;li.querySelector('.mn').textContent=nm;li.querySelector('b').textContent=fmt(v);
       const d=li.querySelector('.kd');if(B&&pv!==null&&pv!==undefined){const x=deltaTxt(v,pv,kind);d.textContent=x.t;d.className='kd '+x.c}if(w){const br=el('i','mbar');br.style.width=w+'%';li.appendChild(br)}ul.appendChild(li)});box.appendChild(ul)};
@@ -3603,7 +3703,7 @@ function renderMonth(){
   sec('De onde veio o dinheiro',[...sids].map(i=>[srcOf(i).emoji||'💰',srcOf(i).name,A.bySrc[i]||0,B?(B.bySrc[i]||0):null,'more',0]).sort((x,y)=>y[2]-x[2]).filter(r=>r[2]>0||r[3]>0),'Sem rendimentos registados neste período.');
   sec('Despesas fixas pagas',A.billList.map(({b,v})=>['✓',b.name||'Despesa',v,B?((B.billList.find(y=>y.b.id===b.id)||{v:0}).v):null,'less',0]),'Nenhuma despesa fixa marcada como paga.');
   sec('Poupanças',A.sv.map(({s,v})=>['🐠',s.name||'Poupança',v,B?((B.sv.find(y=>y.s.id===s.id)||{v:0}).v):null,'more',0]),'Sem movimentos nas poupanças.');
-  const nt=el('p','note');nt.style.marginTop='12px';nt.textContent='As despesas fixas usam o valor atual de cada conta.';box.appendChild(nt);
+  const nt=el('p','note');nt.style.marginTop='12px';nt.textContent='As despesas fixas usam o valor atual de cada conta.'+(many?' Contam para quem as marcou como pagas; as que foram marcadas antes desta versão aparecem em Conjunto.':'');box.appendChild(nt);
   box.scrollTop=sc;
 }
 $('monClose').addEventListener('click',closeMonth);$('monBack').addEventListener('click',closeMonth);
@@ -3615,6 +3715,115 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('monSheet').hidd
   const b=document.createElement('button');b.type='button';b.className='monArrow';b.textContent='‹';b.setAttribute('aria-label','Ver os meses anteriores: '+nome);b.title='Meses anteriores';
   b.addEventListener('click',()=>{const first=monthRange()[0],pk=prevKey(MK());openMonth(pk>=first?pk:MK(),foc)});
   const ed=row.querySelector('.mini-edit'),w=document.createElement('span');w.className='rowBtns';row.insertBefore(w,ed||null);w.appendChild(b);if(ed)w.appendChild(ed)});
+// ======================================================================
+// ---------- Premium: teste de 14 dias, subscrição e modo leitura ----------
+// ======================================================================
+const TRIAL_DAYS=14;
+const PW_SKUS={month:'premium_mensal',year:'premium_anual'};
+const PW_DEFAULT={month:{value:3.99,cur:'EUR'},year:{value:29.99,cur:'EUR'}};
+// códigos de acesso (guardamos só a "impressão digital"; os códigos em si não estão aqui)
+const ACCESS_CODES={
+  'ccae5f05f4f4f1c50fe1f3aafe3414ded4d9dc51d05b6984587aa1595df414ca':36500,
+  '6862ec50bb2815af67256226ce59762d4f4e02032bfb743b6bc2e65e05d1c2e6':120,
+  '2a5d56651c06056363a0dde9ccc208a58601023b84568dc5e56e479c3caf8277':365
+};
+function billingUrl(){return (window.AXO_CONFIG&&window.AXO_CONFIG.billingUrl)||''}
+function isTWA(){try{if(document.referrer&&document.referrer.indexOf('android-app://')===0)localStorage.setItem('sav-twa','1')}catch(e){}
+  return ('getDigitalGoodsService' in window)||localStorage.getItem('sav-twa')==='1'}
+function pwOn(){if(state.demo)return false;try{const f=localStorage.getItem('sav-paywall');if(f==='1')return true;if(f==='0')return false}catch(e){}
+  return !!(window.AXO_CONFIG&&window.AXO_CONFIG.paywall===true)||(isTWA()&&!!billingUrl())}
+function trialDaysLeft(){const st=(state.trial&&state.trial.start)||Date.now();let left=TRIAL_DAYS-(Date.now()-st)/864e5;
+  try{const t=localStorage.getItem('sav-trialtest');if(t!==null&&t!=='')left=+t}catch(e){}return Math.max(0,Math.ceil(left))}
+function entState(){if(!pwOn())return {k:'off'};
+  if(state.access&&state.access.until>Date.now())return {k:'access'};
+  if(state.sub&&state.sub.until>Date.now())return {k:'sub'};
+  const d=trialDaysLeft();return d>0?{k:'trial',days:d}:{k:'locked'}}
+function locked(){return entState().k==='locked'}
+function gate(why){if(!locked())return true;openPaywall(why||'');return false}
+if(!state.trial||!state.trial.start){state.trial={start:Date.now()};save()}
+// --- cobrança (Google Play dentro da app Android) ---
+let PW_PRICES=null,PW_REASON='';
+async function dgService(){if(!('getDigitalGoodsService' in window))return null;try{return await window.getDigitalGoodsService('https://play.google.com/billing')}catch(e){return null}}
+async function loadPrices(){const svc=await dgService();if(!svc)return;try{const d=await svc.getDetails([PW_SKUS.month,PW_SKUS.year]);const o={};
+  d.forEach(i=>{const k=i.itemId===PW_SKUS.month?'month':i.itemId===PW_SKUS.year?'year':null;if(k&&i.price)o[k]={value:+i.price.value,cur:i.price.currency}});if(o.month||o.year){PW_PRICES=Object.assign({},PW_DEFAULT,o);renderPaywall()}}catch(e){}}
+function fmtPrice(v,cur){try{return new Intl.NumberFormat('pt-PT',{style:'currency',currency:cur||'EUR'}).format(v)}catch(e){return (Math.round(v*100)/100)+' '+(cur||'€')}}
+async function serverCall(action,token,sku){const url=billingUrl();if(!url)return {ok:false,err:'sem-servidor'};
+  try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,sku})});return await r.json()}catch(e){return {ok:false,err:'rede'}}}
+function applySub(sku,token,until){state.sub={sku,token,until,checkedAt:Date.now(),dev:(localStorage.getItem('sav-dev')||'')};save();refreshPaywallUI()}
+function devId(){let d=localStorage.getItem('sav-dev');if(!d){d=uid();localStorage.setItem('sav-dev',d)}return d}
+async function buyPlan(plan){const sku=PW_SKUS[plan],svc=await dgService();
+  if(!svc){toast('A compra só funciona na app da Play Store.');return}
+  if(!billingUrl()){toast('A subscrição ainda não está pronta. Tenta mais tarde.');return}
+  try{const req=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku}}],{total:{label:'Total',amount:{currency:'EUR',value:'0'}}});
+    const resp=await req.show();const token=(resp.details&&(resp.details.purchaseToken||resp.details.token))||'';
+    const r=await serverCall('acknowledge',token,sku);
+    if(r&&r.ok&&r.active){await resp.complete('success');devId();applySub(sku,token,r.expiryMs||Date.now()+31*864e5);toast('🎉 Obrigada! O Premium está ativo.');closePaywall()}
+    else{await resp.complete('fail');toast('Não conseguimos confirmar a compra. Se foste cobrada, toca em "Restaurar" daqui a pouco.')}
+  }catch(e){if(e&&e.name==='AbortError')return;toast('A compra não foi concluída.')}}
+async function refreshSub(quiet){if(!pwOn())return;const svc=await dgService();let changed=false;
+  if(svc){try{const ps=await svc.listPurchases();const p=ps.find(x=>x.itemId===PW_SKUS.month||x.itemId===PW_SKUS.year);
+    if(p){const r=await serverCall('acknowledge',p.purchaseToken,p.itemId);if(r&&r.ok){applySub(p.itemId,p.purchaseToken,r.active?(r.expiryMs||Date.now()+31*864e5):0);changed=true}}
+    else if(state.sub&&state.sub.dev===localStorage.getItem('sav-dev')&&state.sub.until>0){state.sub.until=0;save();changed=true}}catch(e){}}
+  else if(state.sub&&state.sub.token&&Date.now()-(state.sub.checkedAt||0)>6*3600e3){const r=await serverCall('status',state.sub.token,state.sub.sku);
+    if(r&&r.ok){state.sub.until=r.active?(r.expiryMs||0):0;state.sub.checkedAt=Date.now();save();changed=true}}
+  if(changed){refreshPaywallUI();if(!quiet&&entState().k==='sub')toast('✓ Premium ativo.')}}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function redeemCode(raw){const code=String(raw||'').trim().toUpperCase().replace(/\s+/g,'');if(code.length<6)return false;
+  let h='';try{h=await sha256(code)}catch(e){return false}const d=ACCESS_CODES[h];if(!d)return false;state.access={until:Date.now()+d*864e5,h:h.slice(0,8)};save();refreshPaywallUI();return true}
+// --- interface ---
+function refreshPaywallUI(){renderPwBar();renderPwSet();if(!$('paywall').hidden)renderPaywall()}
+function renderPwBar(){const b=$('pwBar');if(!b)return;const st=entState();b.className='pwBar'+(st.k==='locked'?' lock':'');
+  if(st.k==='trial'){b.hidden=false;b.textContent='🎁 Teste grátis: faltam '+st.days+(st.days===1?' dia':' dias')+' · Ver planos'}
+  else if(st.k==='locked'){b.hidden=false;b.textContent='🔒 Modo leitura: o teu teste terminou · Subscrever'}
+  else b.hidden=true}
+function renderPwSet(){const e=$('pwSetTxt');if(!e)return;const st=entState();
+  e.textContent=st.k==='off'?'O Premium ainda não está ativo nesta versão: podes usar tudo à vontade.':st.k==='trial'?'Teste grátis: faltam '+st.days+' dias. Depois escolhes um plano para continuares a registar.':st.k==='sub'?'✓ Subscrição ativa'+(state.sub&&state.sub.until?' até '+new Date(state.sub.until).toLocaleDateString('pt-PT')+'.':'.'):st.k==='access'?'✓ Acesso por código até '+new Date(state.access.until).toLocaleDateString('pt-PT')+'.':'O teu teste terminou. Em modo leitura podes ver e exportar os teus dados; para registar de novo escolhe um plano.'}
+function renderPaywall(){const box=$('pwBody');if(!box)return;const st=entState(),pr=PW_PRICES||PW_DEFAULT,twa=isTWA()&&!!billingUrl();box.innerHTML='';
+  const m=pr.month,y=pr.year,save=Math.max(0,Math.round((1-y.value/(m.value*12))*100));
+  const title=st.k==='locked'?'🔒 O teu teste terminou':st.k==='sub'||st.k==='access'?'✓ Tens o Premium':'⭐ Savealotl Premium';
+  const sub=st.k==='locked'?'Continuas a ver e a exportar tudo o que registaste. Para registar de novo, escolhe um plano.':st.k==='trial'?'Estás no teste grátis: faltam '+st.days+(st.days===1?' dia':' dias')+'. Escolhe um plano quando quiseres, sem pressa.':st.k==='sub'||st.k==='access'?'Obrigada por apoiares a Savealotl! 💜':'Experimenta tudo grátis durante '+TRIAL_DAYS+' dias.';
+  const h=el('div','pwHead');h.innerHTML='<div class="repBig">🦎</div><h1 id="pwTitle"></h1><p class="note pwSub"></p>';h.querySelector('h1').textContent=title;h.querySelector('.pwSub').textContent=sub;box.appendChild(h);
+  if(PW_REASON){const r=el('p','pwWhy');r.textContent='Para '+PW_REASON+' precisas do Premium.';box.appendChild(r)}
+  const ul=el('ul','pwList');['Registar rendimentos, gastos e despesas fixas sem limites','Aquário, axolotls e acessórios, para o casal ou para o grupo','Sincronização entre os telemóveis pelo teu Google Drive','Poupanças, limites por categoria e comparação de meses','Listas de compras por secção do supermercado','Uma só subscrição serve o casal'].forEach(t=>{const li=el('li');li.textContent=t;ul.appendChild(li)});box.appendChild(ul);
+  if(st.k!=='sub'&&st.k!=='access'){
+    if(twa){const pl=el('div','pwPlans');
+      [['year',y,'por ano','Anual'+(save?' · poupas '+save+'%':''),true],['month',m,'por mês','Mensal',false]].forEach(([k,pp,per,lab,best])=>{const b=el('button','pwPlan'+(best?' best':''));b.type='button';b.innerHTML='<span class="pl"></span><b class="pv"></b><small class="pp"></small>';
+        b.querySelector('.pl').textContent=lab;b.querySelector('.pv').textContent=fmtPrice(pp.value,pp.cur);b.querySelector('.pp').textContent=per+(k==='year'?' · '+fmtPrice(pp.value/12,pp.cur)+'/mês':'');b.addEventListener('click',()=>buyPlan(k));pl.appendChild(b)});box.appendChild(pl);
+      const rs=el('button','ghostBtn');rs.type='button';rs.textContent='Restaurar compras';rs.addEventListener('click',async()=>{toast('A verificar…');await refreshSub(false);if(entState().k!=='sub')toast('Não encontrámos nenhuma subscrição ativa.')});box.appendChild(rs)}
+    else{const n=el('p','note');n.style.textAlign='center';n.textContent='A subscrição faz-se na app da Savealotl na Play Store. Se o teu parceiro ou parceira já subscreveu, liga ao mesmo Google Drive e o Premium chega aqui também.';box.appendChild(n)}
+    const cd=el('div','pwCode');cd.innerHTML='<button type="button" class="linkBtn">Tenho um código</button><div class="pwCodeBox" hidden><input type="text" maxlength="30" autocapitalize="characters" autocomplete="off" placeholder="AXO-XXXX-XXXX-XXXX" aria-label="Código de acesso"><button type="button" class="ghostBtn">Usar</button></div><p class="pwMsg" role="status"></p>';
+    const bx=cd.querySelector('.pwCodeBox'),inp=cd.querySelector('input'),ms=cd.querySelector('.pwMsg');
+    cd.querySelector('.linkBtn').addEventListener('click',()=>{bx.hidden=!bx.hidden;if(!bx.hidden)inp.focus()});
+    const go=async()=>{const ok=await redeemCode(inp.value);ms.textContent=ok?'✓ Código aceite. Obrigada!':'Esse código não é válido.';ms.className='pwMsg '+(ok?'ok':'err');if(ok)setTimeout(closePaywall,900)};
+    cd.querySelector('.ghostBtn').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});box.appendChild(cd);
+    const lg=el('p','pwLegal');lg.innerHTML='A subscrição renova automaticamente e podes cancelá-la quando quiseres em Play Store → Pagamentos e subscrições. Preços com IVA. <a href="https://savealotl.app/privacidade" target="_blank" rel="noopener">Privacidade</a> · <a href="https://savealotl.app/termos" target="_blank" rel="noopener">Termos</a>';box.appendChild(lg)}
+  else{const mg=el('button','ghostBtn');mg.type='button';mg.textContent='Gerir a subscrição';mg.addEventListener('click',()=>{window.open('https://play.google.com/store/account/subscriptions','_blank')});box.appendChild(mg)}
+  const ct=el('button','cta');ct.type='button';ct.style.marginTop='14px';ct.textContent=st.k==='locked'?'Ver e exportar os meus dados':'Continuar';ct.addEventListener('click',closePaywall);box.appendChild(ct)}
+function openPaywall(why){PW_REASON=why||'';renderPaywall();$('paywall').hidden=false;$('paywall').scrollTop=0;document.body.classList.add('noscroll');loadPrices()}
+function closePaywall(){PW_REASON='';$('paywall').hidden=true;document.body.classList.remove('noscroll')}
+$('pwClose').addEventListener('click',closePaywall);$('pwBar').addEventListener('click',()=>openPaywall(''));
+$('pwSetPlans').addEventListener('click',()=>{closeSet();openPaywall('')});$('pwSetCode').addEventListener('click',()=>{closeSet();openPaywall('');setTimeout(()=>{const b=document.querySelector('#paywall .pwCode .linkBtn');if(b)b.click()},60)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('paywall').hidden)closePaywall()});
+refreshSub(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshSub(true);renderPwBar()}});
+(function(){const q=new URLSearchParams(location.search);try{
+  if(q.has('paywall'))localStorage.setItem('sav-paywall',q.get('paywall')==='on'||q.get('paywall')==='1'?'1':'0');
+  if(q.has('trial')){const v=q.get('trial');if(v==='')localStorage.removeItem('sav-trialtest');else localStorage.setItem('sav-trialtest',String(+v))}}catch(e){}})();
+renderPwBar();
+// ======================================================================
+// ---------- Convidar parceiro/a (mesma conta Google) ----------
+// ======================================================================
+function appLink(){const o=location.origin;return /^https?:/.test(o)?o+'/':'https://app.savealotl.app/'}
+function inviteText(){const em=localStorage.getItem('sav-acct');
+  return 'Convite para a Savealotl 🦎\n\nVamos organizar o dinheiro a dois! Para veres os mesmos dados que eu:\n\n1. Abre este link (Android: no Chrome; iPhone: no Safari):\n'+appLink()+'\n\n2. Instala a app: no Android, menu ⋮ → «Instalar app»; no iPhone, Partilhar → «Adicionar ao ecrã principal».\n\n3. Toca em «Já usamos a Savealotl noutro telemóvel» e entra com a mesma conta Google'+(em?': '+em:' que eu usei')+'.\n\nOs dados aparecem em poucos segundos. 💜'}
+async function fetchAcct(){if(!SYNC.token)return;try{const r=await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+SYNC.token}});const j=await r.json(),e=j&&j.user&&j.user.emailAddress;if(e){localStorage.setItem('sav-acct',e);renderInvite()}}catch(err){}}
+function renderInvite(){const a=$('invAcct');if(!a)return;const on=!!SYNC.on,em=localStorage.getItem('sav-acct');
+  a.textContent=on?(em?'Conta ligada neste telemóvel: '+em:'A sincronização está ligada neste telemóvel.'):'Primeiro liga a sincronização com o Google Drive neste telemóvel (no bloco acima). Sem isso, o convite não tem dados para mostrar.';
+  a.className='note invAcct'+(on?'':' warn');$('invWa').href='https://wa.me/?text='+encodeURIComponent(inviteText());
+  if(on&&!em&&SYNC.token)fetchAcct()}
+async function copyInvite(){const text=inviteText(),ok='Mensagem copiada. Cola-a no WhatsApp, SMS ou email.';
+  try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(ok)}catch(_){toast('Não consegui copiar. Seleciona o texto à mão.')}ta.remove()}}
+async function sendInvite(){if(navigator.share){try{await navigator.share({title:'Convite para a Savealotl',text:inviteText()});return}catch(e){if(e&&e.name==='AbortError')return}}await copyInvite()}
+$('invSend').addEventListener('click',sendInvite);$('invCopy').addEventListener('click',copyInvite);
 applyLearnOrder();
 showView(state.view);
 
@@ -3780,10 +3989,10 @@ async function connectDrive(){
   if(state.demo){toast('Sai do modo de exemplo (Começar a sério) antes de ligar ao Google Drive.');return}
   if(!HAS_CID){toast('Falta configurar o Client ID do Google (ver LEIA-ME).');return}
   if(!gisReady()){toast('O Google ainda está a carregar. Tenta daqui a uns segundos.');return}
-  try{const needConsent=(!SYNC.token&&localStorage.getItem('sav-sync')!=='1')||(SYNC.lastErr&&(SYNC.lastErr.code==='scope'||SYNC.lastErr.code===403));if(needConsent)SYNC.token=null;await getToken(needConsent,needConsent?'select_account consent':'select_account');SYNC.on=true;localStorage.setItem('sav-sync','1');await syncNow();toast('Ligado ao Google Drive. As alterações passam para o outro telemóvel em cerca de 5 segundos.')}
+  try{const needConsent=(!SYNC.token&&localStorage.getItem('sav-sync')!=='1')||(SYNC.lastErr&&(SYNC.lastErr.code==='scope'||SYNC.lastErr.code===403));if(needConsent)SYNC.token=null;await getToken(needConsent,needConsent?'select_account consent':'select_account');SYNC.on=true;localStorage.setItem('sav-sync','1');await syncNow();fetchAcct();toast('Ligado ao Google Drive. As alterações passam para o outro telemóvel em cerca de 5 segundos.')}
   catch(e){console.warn(e);setSyncStatus('login');toast('Não foi possível ligar ao Google. Tenta outra vez.')}
 }
-function disconnectDrive(){try{if(SYNC.token&&gisReady())google.accounts.oauth2.revoke(SYNC.token,()=>{})}catch(e){}
+function disconnectDrive(){try{localStorage.removeItem('sav-acct')}catch(e){}try{if(SYNC.token&&gisReady())google.accounts.oauth2.revoke(SYNC.token,()=>{})}catch(e){}
   SYNC.on=false;SYNC.token=null;localStorage.removeItem('sav-sync');setSyncStatus('off');toast('Desligado do Google Drive. Os dados ficam guardados neste aparelho.')}
 // --- estado visível ---
 function setSyncStatus(st){SYNC.status=st;const b=$('syncBtn');if(!b)return;b.dataset.st=st;
@@ -3808,7 +4017,7 @@ function renderSyncInfo(){if($('setSheet').hidden)return;
 }
 setInterval(renderSyncInfo,1000);
 // --- folha de definições ---
-function openSet(){$('setBiz').checked=bizOn();remRefresh();remNote($('setRemNote'),'');$('setSheet').hidden=false;document.body.classList.add('noscroll');askZero=false;$('zeroBtn').textContent='Começar do zero';renderSyncInfo();setTimeout(()=>$('setClose').focus(),60)}
+function openSet(){renderPwSet();renderInvite();$('setBiz').checked=bizOn();remRefresh();remNote($('setRemNote'),'');$('setSheet').hidden=false;document.body.classList.add('noscroll');askZero=false;$('zeroBtn').textContent='Começar do zero';renderSyncInfo();setTimeout(()=>$('setClose').focus(),60)}
 function closeSet(){$('setSheet').hidden=true;document.body.classList.remove('noscroll');$('syncBtn').focus()}
 $('setBiz').addEventListener('change',e=>setBiz(e.target.checked));
 $('syncBtn').addEventListener('click',()=>{if(SYNC.status==='login'&&HAS_CID){connectDrive();return}openSet()});
