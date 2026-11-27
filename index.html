@@ -892,6 +892,31 @@ body[data-mode="simple"] #v-inicio .panel > .row .mini-edit[data-edit]::before{c
 .pwNudge p{margin:6px 0 10px;color:var(--muted)}
 .pnB{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pnB .cta{flex:1;min-width:140px}
+
+.whoRow.info{cursor:default;opacity:.85}
+
+/* v40: escolha da pessoa discreta */
+.homeTop{position:relative}
+.viewPill{display:inline-flex;align-items:center;gap:5px}
+.viewPill i{width:10px;height:10px;border-radius:50%;border:2px solid #4b2a63}
+.viewPill.on{color:var(--ink);border-color:var(--accent);background:var(--surface)}
+.viewPill[hidden]{display:none}
+.viewBar{position:absolute;z-index:40;display:grid;gap:2px;min-width:220px;margin:0;padding:8px;border-radius:18px;background:var(--surface);border:2px solid var(--line);box-shadow:0 12px 28px rgba(40,20,60,.18);flex-wrap:nowrap}
+.viewBar[hidden]{display:none}
+.viewBar .vbl{flex-basis:auto;font:800 .75rem Nunito,sans-serif;color:var(--muted);padding:2px 8px 4px;margin:0}
+.viewBar .vchip{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:800 .95rem Nunito,sans-serif}
+.viewBar .vchip i,.viewBar .vchip em{grid-row:1/3;justify-self:center}
+.viewBar .vchip em{font-style:normal}
+.viewBar .vchip small{grid-column:2;font:700 .75rem Nunito,sans-serif;color:var(--muted)}
+.viewBar .vchip:hover{background:var(--chip)}
+.viewBar .vchip[aria-checked="true"]{background:var(--chip);box-shadow:inset 0 0 0 2px var(--accent)}
+.viewBar .vchip[aria-checked="true"] span::after{content:"  ✓";color:var(--accent)}
+.viewNote{gap:10px;padding:8px 10px 8px 12px;border-radius:14px;background:var(--chip);border:0;color:var(--ink)}
+.viewNote > i{width:12px;height:12px;flex:none;border-radius:50%;background:var(--who);border:2px solid #4b2a63}
+.viewNote b{font-size:.9rem}
+.viewNote span{font-size:.8rem;color:var(--muted)}
+.vall{border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8rem;padding:6px 10px}
+body.fresh #viewPill{display:none!important}
 </style>
 </head>
 <body>
@@ -901,9 +926,9 @@ body[data-mode="simple"] #v-inicio .panel > .row .mini-edit[data-edit]::before{c
   <section class="view" id="v-inicio" hidden>
     <button type="button" class="pwBar" id="pwBar" hidden></button>
     <h1 class="sr" id="homeH">Início</h1>
-    <div class="homeTop"><p class="dateLine" id="dateLine"></p><button type="button" class="mini-edit" id="homeCustom">⚙ Personalizar</button></div>
+    <div class="homeTop"><p class="dateLine" id="dateLine"></p><button type="button" class="mini-edit" id="homeCustom">⚙ Personalizar</button><button type="button" class="mini-edit viewPill" id="viewPill" aria-haspopup="true" aria-expanded="false" aria-controls="viewBar" hidden></button>
+      <div class="viewBar" id="viewBar" role="menu" aria-label="Ver as contas de" hidden></div></div>
     <button type="button" class="nameNudge" id="nameNudge" hidden>✏️ Dá um nome a cada axolotl ›</button>
-    <div class="viewBar" id="viewBar" role="group" aria-label="Ver as contas de" hidden></div>
     <div class="viewNote" id="viewNote" hidden></div>
     <div class="stack">
       <section class="homeAq" data-sec="aq" aria-label="Aquário do mês"><div id="homeAqSlot"></div>
@@ -2366,9 +2391,14 @@ const hasRecords=()=>!!(F.spends.length||F.recv.length||F.bills.some(b=>b.paid&&
 const isFresh=()=>!state.demo&&!hasRecords()&&!F.bills.length&&!HU().freshSkip;
 // Vista por pessoa (só neste telemóvel): null = todos; '' = Conjunto; id = uma pessoa
 let VIEW=(()=>{try{const v=localStorage.getItem('sav-view');return v===null?null:v}catch(e){return null}})();
-const viewOn=()=>VIEW!==null&&state.axos.length>1&&(VIEW===''||state.axos.some(a=>a.id===VIEW));
+const viewOn=()=>!!VIEW&&state.axos.length>1&&state.axos.some(a=>a.id===VIEW);
 const vw=w=>!viewOn()||(w||'')===VIEW;
 const vName=()=>VIEW===''?'Conjunto':whoName(VIEW);
+function toggleViewMenu(){const vb=$('viewBar'),pl=$('viewPill'),open=vb.hidden;vb.hidden=!open;pl.setAttribute('aria-expanded',String(open));
+  if(open){vb.style.left=pl.offsetLeft+'px';vb.style.top=(pl.offsetTop+pl.offsetHeight+6)+'px';const f=vb.querySelector('[aria-checked="true"]')||vb.querySelector('.vchip');f&&f.focus()}}
+$('viewPill').addEventListener('click',e=>{e.stopPropagation();toggleViewMenu()});
+document.addEventListener('click',e=>{const vb=$('viewBar');if(!vb.hidden&&!vb.contains(e.target)&&e.target!==$('viewPill')){vb.hidden=true;$('viewPill').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{const vb=$('viewBar');if(e.key==='Escape'&&!vb.hidden){vb.hidden=true;$('viewPill').setAttribute('aria-expanded','false');$('viewPill').focus()}});
 function setView(v){VIEW=v;try{v===null?localStorage.removeItem('sav-view'):localStorage.setItem('sav-view',v)}catch(e){}renderHome();window.scrollTo({top:0,behavior:'smooth'})}
 const spentM=()=>spendsIn(MK()).reduce((a,s)=>a+s.v,0);
 const paidBillsM=()=>{const k=MK();return F.bills.filter(b=>b.paid[k]).reduce((a,b)=>a+(+b.amount||0),0)};
@@ -2477,19 +2507,24 @@ $('rwOk').addEventListener('click',()=>{$('rewardOv').hidden=true});
 $('rwAcc').addEventListener('click',()=>{$('rewardOv').hidden=true;showView('poupancas');state.tab='acc';setTimeout(()=>{try{openSheet('colecao')}catch(e){}},250)});
 if(state.firstReward===undefined){state.firstReward=state.demo||hasRecords();save()}
 function renderViewBar(){
-  const on=viewOn(),many=state.axos.length>1&&(on||new Set([...F.spends,...F.recv].map(x=>x.w||'')).size>=2),vb=$('viewBar'),vn=$('viewNote');
+  const on=viewOn(),many=state.axos.length>1&&(on||new Set([...F.spends,...F.recv].map(x=>x.w||'').filter(w=>w&&state.axos.some(a=>a.id===w))).size>=2),vb=$('viewBar'),vn=$('viewNote');
   {const nn=$('nameNudge'),di=state.axos.findIndex(a=>/^(Pessoa \d+|Sem nome)$/.test((a.name||'Sem nome').trim()));nn.hidden=state.demo||di<0;nn.onclick=()=>{state.sel=di;save();openSheet('axo');setTimeout(()=>{try{$('name').focus();$('name').select()}catch(e){}},200)}}
   document.body.classList.toggle('viewing',on);
-  vb.hidden=!many;vn.hidden=!on;if(!many)return;
-  vb.innerHTML='<span class="vbl">👀 Ver as contas de</span>';
-  [[null,'Todos',''],...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{
-    const b=el('button','vchip');b.type='button';const act=on?VIEW===id:id===null;b.setAttribute('aria-pressed',String(act));
-    b.innerHTML=(id===null?'':'<i></i>')+'<span></span>';if(id!==null)b.querySelector('i').style.background=c;b.querySelector('span').textContent=n;
-    b.addEventListener('click',()=>setView(id));vb.appendChild(b)});
+  const pill=$('viewPill');pill.hidden=!many;vn.hidden=!on;vb.hidden=true;pill.setAttribute('aria-expanded','false');if(!many)return;
+  const cur=on?state.axos.find(a=>a.id===VIEW):null;
+  pill.innerHTML=cur?'<i></i><span></span> ▾':'👥 <span></span> ▾';pill.querySelector('span').textContent=cur?(cur.name||'Sem nome'):'Conjunto';
+  if(cur)pill.querySelector('i').style.background=cur.body;pill.classList.toggle('on',!!cur);
+  pill.setAttribute('aria-label','Ver as contas de: '+(cur?(cur.name||'Sem nome'):'Conjunto')+'. Toca para mudar');
+  vb.innerHTML='<span class="vbl">Ver as contas de</span>';
+  [[null,'Conjunto',''],...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body])].forEach(([id,n,c])=>{
+    const b=el('button','vchip');b.type='button';b.setAttribute('role','menuitemradio');const act=on?VIEW===id:id===null;b.setAttribute('aria-checked',String(act));
+    b.innerHTML=(id===null?'<em>👥</em>':'<i></i>')+'<span></span><small></small>';if(id!==null)b.querySelector('i').style.background=c;b.querySelector('span').textContent=n;
+    b.querySelector('small').textContent=id===null?'tudo':'só os registos de '+n;
+    b.addEventListener('click',()=>{vb.hidden=true;setView(id)});vb.appendChild(b)});
   if(on){const k=MK(),q=monthStats(k,0,VIEW);
-    vn.innerHTML='<div><b></b><span></span></div><button type="button" class="vall">Ver todos</button>';
-    vn.querySelector('b').textContent=VIEW===''?'A ver só o que está em Conjunto':'A ver só as contas de '+vName();
-    vn.querySelector('span').textContent=VIEW===''?'Os registos em nome de cada pessoa ficam de fora.':'Os registos em Conjunto e das outras pessoas ficam de fora.';
+    vn.innerHTML='<i></i><div><b></b><span></span></div><button type="button" class="vall">Voltar a Conjunto</button>';
+    vn.querySelector('b').textContent='Só as contas de '+vName();vn.style.setProperty('--who',(state.axos.find(a=>a.id===VIEW)||{}).body||'var(--accent)');
+    vn.querySelector('span').textContent='O que é partilhado aparece em Conjunto.';
     vn.querySelector('.vall').addEventListener('click',()=>setView(null));
     $('leftMonth').textContent=(VIEW===''?'Conjunto':vName())+' este mês';$('leftMonth').classList.remove('neg');
     $('perDay').textContent='Recebeu '+fmt(q.rec)+' · gastou '+fmt(q.spend+q.bills)+' · poupou '+fmt(q.saved)+'.';
@@ -3627,7 +3662,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ======================================================================
 // ---------- Reportar um problema (Definições): abre o email do telemóvel ----------
 // ======================================================================
-const APP_BUILD='v38 (2026-11-26)';
+const APP_BUILD='v40 (2026-11-27)';
 const REPORT_TO='savealotl.support@gmail.com';
 let repKind='Problema';
 function techInfo(){let sync='desligada';try{sync=SYNC.on?'ligada ('+SYNC.status+')':'desligada'}catch(e){}
@@ -3784,11 +3819,11 @@ function openMonth(k,focus,who){MON.k=k||MK();MON.cmp='prev';MON.focus=focus||nu
 function closeMonth(){$('monSheet').hidden=true;document.body.classList.remove('noscroll')}
 function renderMonth(){
   const all=monthRange(),k=MON.k,box=$('monBody'),sc=box.scrollTop;box.innerHTML='';
-  const many=state.axos.length>1;if(!many||(MON.who&&!state.axos.some(a=>a.id===MON.who)))MON.who=null;
+  const many=state.axos.length>1;if(!many||!MON.who||!state.axos.some(a=>a.id===MON.who))MON.who=null;
   const W=MON.who,filt=W!==null;
   $('monTitle').textContent=capM(k);
   if(many){const wr=el('div','monWho');wr.setAttribute('role','group');wr.setAttribute('aria-label','Ver as contas de');
-    [[null,'Todos',''],...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{const b=el('button','pchip');b.type='button';b.setAttribute('aria-pressed',String(W===id));
+    [[null,'Conjunto',''],...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body])].forEach(([id,n,c])=>{const b=el('button','pchip');b.type='button';b.setAttribute('aria-pressed',String(W===id));
       b.innerHTML=(id===null?'':'<i></i>')+'<span></span>';if(id!==null)b.querySelector('i').style.background=c;b.querySelector('span').textContent=n;b.addEventListener('click',()=>{MON.who=id;renderMonth()});wr.appendChild(b)});box.appendChild(wr)}
   monthChart(box,k);$('monPrev').disabled=!(all.indexOf(k)>0);$('monNext').disabled=!(all.indexOf(k)<all.length-1);
   const ck=MON.cmp==='none'?null:(MON.cmp==='prev'?prevKey(k):MON.cmp);
@@ -3802,14 +3837,14 @@ function renderMonth(){
   if(cut){const n=el('p','note');n.style.margin='0 0 8px';n.textContent='Como um dos meses ainda está a decorrer, comparamos só até ao dia '+cut+'.';box.appendChild(n)}
   const sobrou=A.rec-A.bills-A.spend-A.saved,sobrouB=B?B.rec-B.bills-B.spend-B.saved:0;
   const cards=[['Recebido',A.rec,B&&B.rec,'more'],['Despesas fixas pagas',A.bills,B&&B.bills,'less'],['Gastos do dia a dia',A.spend,B&&B.spend,'less'],['Poupado',A.saved,B&&B.saved,'more'],[sobrou>=0?'Sobrou':'Faltou',Math.abs(sobrou),B?Math.abs(sobrouB):null,sobrou>=0?'more':'less']];
-  if(filt){cards.pop();const n=el('p','note');n.style.margin='0 0 8px';n.textContent=W===''?'Só o que foi registado como Conjunto. O que está em nome de cada pessoa não entra aqui.':'Só o que foi registado em nome de '+whoName(W)+'. O que está como Conjunto não entra aqui.';box.appendChild(n)}
+  if(filt){cards.pop();const n=el('p','note');n.style.margin='0 0 8px';n.textContent='Só o que foi registado em nome de '+whoName(W)+'. O que é partilhado aparece em Conjunto.';box.appendChild(n)}
   const g=el('div','monCards');cards.forEach(([n,v,pv,kind])=>{const c=el('div','mcard');c.innerHTML='<span class="kl"></span><b class="kv"></b><span class="kd"></span>';c.querySelector('.kl').textContent=n;c.querySelector('.kv').textContent=fmt(v);
     const d=c.querySelector('.kd');if(pv!==null&&pv!==undefined&&B){const x=deltaTxt(v,pv,kind);d.textContent=x.t;d.className='kd '+x.c}else d.textContent='';g.appendChild(c)});box.appendChild(g);
   if(many&&!filt){const h=el('span','flabel');h.style.cssText='display:block;margin-top:14px';h.textContent='Por pessoa';box.appendChild(h);
-    const wl=el('div','whoList');[...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Conjunto','#fff']].forEach(([id,n,c])=>{const q=monthStats(k,cut,id);
+    const wl=el('div','whoList');[...state.axos.map(a=>[a.id,a.name||'Sem nome',a.body]),['','Partilhado','#fff']].forEach(([id,n,c])=>{const q=monthStats(k,cut,id);
       const b=el('button','whoRow');b.type='button';b.innerHTML='<span class="wn"><i></i><span></span><em>›</em></span><span class="wc"><small>Recebeu</small><b></b></span><span class="wc"><small>Gastou</small><b></b></span><span class="wc"><small>Poupou</small><b></b></span>';
       b.querySelector('i').style.background=c;b.querySelector('.wn span').textContent=n;const bs=b.querySelectorAll('.wc b');bs[0].textContent=fmt(q.rec);bs[1].textContent=fmt(q.spend+q.bills);bs[2].textContent=fmt(q.saved);
-      b.setAttribute('aria-label','Ver só as contas de '+n);b.addEventListener('click',()=>{MON.who=id;renderMonth();$('monBody').scrollTop=0});wl.appendChild(b)});box.appendChild(wl);
+      if(id===''){b.disabled=true;b.classList.add('info');b.querySelector('em').remove()}else{b.setAttribute('aria-label','Ver só as contas de '+n);b.addEventListener('click',()=>{MON.who=id;renderMonth();$('monBody').scrollTop=0})}wl.appendChild(b)});box.appendChild(wl);
     const n=el('p','note');n.textContent='Toca num nome para ver só as contas dessa pessoa. «Gastou» junta o dia a dia e as despesas fixas que marcou como pagas.';box.appendChild(n)}
   const sec=(title,lines,empty)=>{const h=el('span','flabel');h.style.cssText='display:block;margin-top:14px';h.textContent=title;box.appendChild(h);
     if(!lines.length){const e=el('p','note');e.textContent=empty;box.appendChild(e);return}const ul=el('ul','monList');lines.forEach(([em,nm,v,pv,kind,w])=>{const li=el('li');li.innerHTML='<span class="em"></span><span class="mn"></span><b></b><span class="kd"></span>';li.querySelector('.em').textContent=em;li.querySelector('.mn').textContent=nm;li.querySelector('b').textContent=fmt(v);
